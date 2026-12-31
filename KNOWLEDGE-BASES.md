@@ -94,7 +94,7 @@ Or clone the empty template:
 
 | Template | Description | Clone |
 |---|---|---|
-| **[kb-template](https://github.com/xynolog/kb-template)** | Empty template — start here for a new project | `git clone https://github.com/xynolog/kb-template.git` |
+| **[kb-template](https://github.com/xynoros/kb-template)** | Empty template — start here for a new project | `git clone https://github.com/xynoros/kb-template.git` |
 
 The template holds the folder `xynoros init` writes, and a
 `.devcontainer/` that runs its stack in a codespace.
@@ -108,7 +108,7 @@ a KB stack in a **GitHub Codespace**. One command does several things:
 - forwards the KB and its sign-in service (Keycloak) to local ports.
 
 ```bash
-xynoros start --runtime codespace --repo xynolog/kb-template
+xynoros start --runtime codespace --repo Xynoros/kb-template
 ```
 
 Each codespace KB gets its own pair of local ports: the KB on 4000 (or the
@@ -123,13 +123,13 @@ start summary says; it prompts for the password, and the account is made by
 the launcher inside the codespace:
 
 ```bash
-xynoros useradd --repo xynolog/kb-template --email you@example.com
+xynoros useradd --repo Xynoros/kb-template --email you@example.com
 ```
 
 Then sign in. The first sign-in asks for your name:
 
 ```bash
-xynoros login --repo xynolog/kb-template
+xynoros login --repo Xynoros/kb-template
 ```
 
 `xynoros stop --repo <owner/name>` stops the codespace and both forwards.
