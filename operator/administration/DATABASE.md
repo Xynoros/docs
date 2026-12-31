@@ -92,7 +92,7 @@ somebody else runs, where the database `spec.database.name` names was never crea
 ### Connection refused or timeouts
 
 ```bash
-container ps --all | grep xynolog-postgres
+container ls --all | grep xynolog-postgres
 container exec xynolog-postgres pg_isready -U postgres
 ```
 

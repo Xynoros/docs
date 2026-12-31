@@ -10,7 +10,7 @@ To put the stack on a hosted machine instead, see [Knowledge Bases](../KNOWLEDGE
 - A container runtime: Apple `container`, Docker or Podman. The launcher uses the one it finds; `--runtime` names one, and `xynoros settings runtime` makes that choice stick.
 - `git`.
 
-The launcher is a single static binary. Nothing else is installed on your machine, and nothing is built: every Xynolog image is pulled from `ghcr.io/xynolog`, and a knowledge base's repository carries no Dockerfile and no scripts.
+The launcher is a single static binary. Nothing else is installed on your machine, and nothing is built: every Xynolog image is pulled from `ghcr.io/xynoros`, and a knowledge base's repository carries no Dockerfile and no scripts.
 
 ## Start a stack
 

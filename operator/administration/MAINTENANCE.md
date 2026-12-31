@@ -35,6 +35,8 @@ To copy a whole knowledge base out, or bring one back, see [Backup](BACKUP.md). 
 
 **Documents that launcher 26.12.1 or older wrote** need [two changes by hand](#from-launcher-26121-or-older), together with the newer launcher.
 
+**Launcher 26.12.2 or older** had another name, and its documents name [images that a newer one refuses](#from-launcher-26122-or-older).
+
 There is no schema migration: the gateway holds no database, and Keycloak manages its own schema. Upgrading is naming newer images, then stopping and starting:
 
 1. **Upgrade the launcher**: `brew upgrade xynoros`.
@@ -62,6 +64,22 @@ Three things a start may do on an upgrade:
 - **Bring the realm's accounts up to date.** When what a service's or a worker's account must carry has changed, the start changes it in the realm the launcher runs, and says so. It needs Keycloak's admin password for that, which the launcher keeps for the machine. A start that is refused there says why ([Troubleshooting](TROUBLESHOOTING.md#xynoros-start-refuses-at-the-identity-preflight)). At an issuer you run, the accounts are yours to change ([At the issuer](AUTHENTICATION.md#at-the-issuer)).
 
 Upgrade the workers with the launcher. The launcher makes a worker's account for the worker of its own release, and an older one may do no job. A worker on another machine that serves this knowledge base is upgraded before it, by whoever runs it: one older than the knowledge base may take no job from it. A start warns when the workers' document names an older release than the launcher's.
+
+### From launcher 26.12.2 or older
+
+Up to 26.12.2 the launcher's command was `xynolog`, and Xynolog's images were at `ghcr.io/xynolog`. Now the command is `xynoros`, and the images are at `ghcr.io/xynoros` from 26.12.3 on. The launcher runs only images signed where these are published, so it refuses the older ones. Your data stays where it is.
+
+1. **Stop each stack** with the launcher you have: `xynolog stop`.
+2. **Replace the launcher:** `brew uninstall xynolog`, then `brew install xynoros/xynoros/xynoros`.
+3. **Name the new images** in every document that names one of Xynolog's, [as for any upgrade](#upgrading-a-stack). The address changes too, and a digest after the tag goes:
+
+   ```yaml
+   image: ghcr.io/xynoros/xynolog-gateway:26.12.3   # before, ghcr.io/xynolog/xynolog-gateway:26.12.2
+   ```
+
+4. **Start** each one: `xynoros start`.
+
+An AI application that you had connected through `xynolog mcp` is [connected again](../../analyst/AI-APPLICATIONS.md) through `xynoros mcp`.
 
 ### From launcher 26.12.1 or older
 

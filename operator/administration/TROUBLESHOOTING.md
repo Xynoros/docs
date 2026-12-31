@@ -26,13 +26,15 @@ Containers run without `--rm`, deliberately: a crashed container stays inspectab
 
 ## Reaching into a container
 
-The launcher has no `exec` verb. Use your container engine. A knowledge base's containers are named `xynolog-<kb>-<product>`, where `<kb>` is its did:web domain made safe for a name; the shared ones, such as Keycloak, are `xynolog-<name>`, and a worker is `xynolog-worker-<name>` ([the launcher's names](../services/OVERVIEW.md#the-launchers-names)):
+The launcher has no `exec` verb, and Xynolog's own images have no shell for your container engine to start. Read a service's log with `xynoros logs`, and look at its container from outside with the engine. A knowledge base's containers are named `xynolog-<kb>-<product>`, where `<kb>` is its did:web domain made safe for a name; the shared ones, such as Keycloak, are `xynolog-<name>`, and a worker is `xynolog-worker-<name>` ([the launcher's names](../services/OVERVIEW.md#the-launchers-names)):
 
 ```bash
-container exec -it xynolog-<kb>-gateway sh   # or docker exec / podman exec
-container ps --all | grep xynolog
+xynoros logs --service gateway
+container ls --all | grep xynolog        # docker ps, podman ps
 container inspect xynolog-<kb>-gateway
 ```
+
+The other containers, such as PostgreSQL and Keycloak, run their publishers' images, which have a shell.
 
 ## Common failures
 
@@ -143,7 +145,7 @@ curl -H "Authorization: Bearer $TOKEN" -H 'Accept: application/ld+json' "$GATEWA
 Suspect the broker. If it is down, the gateway keeps serving and **`/api/health` stays 200**, because it does not check the broker. But every emit is refused with 503, and open streams carry no frames.
 
 ```bash
-container ps --all | grep xynolog-<kb>-nats
+container ls --all | grep xynolog-<kb>-nats
 xynoros logs --service gateway | grep -iE "BROKER-DOWN|BROKER-RECONNECTED"
 ```
 
@@ -154,7 +156,7 @@ If `xynoros status` shows the stack green while emits still fail, the served-hea
 ### Database connection failures
 
 ```bash
-container ps --all | grep xynolog-postgres
+container ls --all | grep xynolog-postgres
 container exec xynolog-postgres pg_isready -U postgres
 xynoros logs --service identity-store
 xynoros logs --service identity

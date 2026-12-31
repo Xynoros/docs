@@ -4,7 +4,7 @@ The container images [xynoros/images](https://github.com/xynoros/images) publish
 
 ## Overview
 
-Seven images are published to GitHub Container Registry, as `ghcr.io/xynolog/<image>`, for `linux/amd64` and `linux/arm64`:
+Seven images are published to GitHub Container Registry, as `ghcr.io/xynoros/<image>`, for `linux/amd64` and `linux/arm64`:
 
 `xynolog-gateway`, `xynolog-dispatcher`, `xynolog-archivist`, `xynolog-librarian`, `xynolog-worker`, `xynolog-smelter` and `xynolog-weaver`.
 
@@ -14,9 +14,9 @@ Seven images are published to GitHub Container Registry, as `ghcr.io/xynolog/<im
 
 ## What is in them
 
-[![ghcr](https://img.shields.io/badge/ghcr-latest-blue)](https://github.com/orgs/xynolog/packages?repo_name=images)
+[![ghcr](https://img.shields.io/badge/ghcr-latest-blue)](https://github.com/orgs/Xynoros/packages?repo_name=images)
 
-All seven are Rust. Each image compiles its binary from the commit it is published from and ships it on `alpine`, with no source and no toolchain, and builds or fetches nothing when it starts. The Archivist's also carries `git`, which it stages a knowledge base's changes with. The Weaver's binary has the store of every graph database it can write, the Librarian's the reader of every graph database and vector index it can read and the driver of every model provider, and the worker's the driver of every model provider too. The worker's also carries the `typst` program, which compiles a PDF its model writes; `xynolog-pdfium`, which opens a PDF with PDFium; and the `tesseract` program, which reads a scanned page, with its data for every language Xynolog lists. Its PDFium is bblanchon's build for musl, the one [`packages/rust/pdfium/pdfium.json`](https://github.com/xynoros/images/blob/main/packages/rust/pdfium/pdfium.json) pins, with an archive and its checksum for each architecture. `xynolog-pdfium` alone is linked against it, dynamically; the seven services' own binaries are linked statically.
+All seven are Rust. Each image compiles its binary from the commit it is published from, and has beside it only what that binary runs with: the supervisor, `tini`, the C library musl, the certificates and Alpine's release files. It has no shell, no package manager, no source and no toolchain, and builds or fetches nothing when it starts. The Archivist's also carries `git`, which it stages a knowledge base's changes with. The Weaver's binary has the store of every graph database it can write, the Librarian's the reader of every graph database and vector index it can read and the driver of every model provider, and the worker's the driver of every model provider too. The worker's also carries the `typst` program, which compiles a PDF its model writes; `xynolog-pdfium`, which opens a PDF with PDFium; and the `tesseract` program, which reads a scanned page, with its data for every language Xynolog lists. Its PDFium is bblanchon's build for musl, the one [`packages/rust/pdfium/pdfium.json`](https://github.com/xynoros/images/blob/main/packages/rust/pdfium/pdfium.json) pins, with an archive and its checksum for each architecture. `xynolog-pdfium` alone is linked against it, dynamically; the seven services' own binaries are linked statically.
 
 **The language data makes the worker's image 81 MB larger.** Every worker's image has all of it, and no setting leaves a language out. The image fetches none when it runs. [`packages/rust/tesseract/languages.json`](https://github.com/xynoros/images/blob/main/packages/rust/tesseract/languages.json) names each language's files, where they come from, and a checksum for each. English is Alpine's own package.
 
@@ -72,7 +72,7 @@ Before it tears down or runs anything, `xynoros start` verifies each Xynoros ser
 
 - It reads the image's digest from its registry, and the build provenance attested of that digest. GHCR keeps an image's attestations under the tag `sha256-<digest>`.
 - It checks the attestation's signature against Sigstore's public trusted root, which it reads through TUF and keeps under the launcher's data directory until the root's metadata expires.
-- The signer must be GitHub Actions running `publish-service-images.yml` of `xynoros/images` at a release tag (`refs/tags/v…`). An image built from a branch, by another workflow or from another repository is refused.
+- The signer must be GitHub Actions running `publish-service-images.yml` of `Xynoros/images` at a release tag (`refs/tags/v…`). An image built from a branch, by another workflow or from another repository is refused.
 
 A verified image is pulled and run by its digest, `name:tag@sha256:<digest>`, so a tag moved afterwards changes nothing that runs. An image that does not verify does not run, and the start stops before it touches the stack that is running.
 
@@ -84,19 +84,20 @@ Requires the [GitHub CLI](https://cli.github.com/). No keys to
 manage — verification uses Sigstore's transparency log.
 
 The signer is the one `xynoros start` requires: the publish workflow of
-`xynoros/images`, at the release's tag.
+`Xynoros/images`, at the release's tag.
 
 ```bash
 # <image> is any of the seven: xynolog-gateway, xynolog-archivist,
 # xynolog-librarian, xynolog-worker, xynolog-smelter, xynolog-weaver,
 # xynolog-dispatcher
 gh attestation verify \
-  oci://ghcr.io/xynolog/<image>:VERSION \
-  --repo xynoros/images \
-  --cert-identity https://github.com/xynoros/images/.github/workflows/publish-service-images.yml@refs/tags/vVERSION
+  oci://ghcr.io/xynoros/<image>:VERSION \
+  --repo Xynoros/images \
+  --cert-identity https://github.com/Xynoros/images/.github/workflows/publish-service-images.yml@refs/tags/vVERSION
 ```
 
-`--cert-identity` holds the signer to one workflow at one tag. `--owner`
+`--cert-identity` holds the signer to one workflow at one tag, and is
+compared letter for letter: `Xynoros` has a capital X. `--owner`
 accepts any workflow of any repository in the organization, and
 `--signer-workflow` any workflow whose path begins with the one named, at
 any ref: both pass images `xynoros start` refuses.
@@ -105,7 +106,7 @@ A successful verification confirms:
 
 1. The image digest you pulled matches the digest the workflow
    built and pushed.
-2. The image was built from `xynoros/images` by its publish
+2. The image was built from `Xynoros/images` by its publish
    workflow, run at the tag `vVERSION`, from the commit and with the
    inputs recorded in the attestation.
 3. The signing certificate was issued by Sigstore's Fulcio CA to
@@ -123,9 +124,9 @@ predicate type, and print the SPDX document it carries:
 
 ```bash
 gh attestation verify \
-  oci://ghcr.io/xynolog/<image>:VERSION \
-  --repo xynoros/images \
-  --cert-identity https://github.com/xynoros/images/.github/workflows/publish-service-images.yml@refs/tags/vVERSION \
+  oci://ghcr.io/xynoros/<image>:VERSION \
+  --repo Xynoros/images \
+  --cert-identity https://github.com/Xynoros/images/.github/workflows/publish-service-images.yml@refs/tags/vVERSION \
   --predicate-type https://spdx.dev/Document \
   --format json --jq '.[0].verificationResult.statement.predicate'
 ```
@@ -142,7 +143,7 @@ affected package.
 
 ## Registry Links
 
-- **Container images:** https://github.com/orgs/xynolog/packages?repo_name=images
+- **Container images:** https://github.com/orgs/Xynoros/packages?repo_name=images
 
 ---
 

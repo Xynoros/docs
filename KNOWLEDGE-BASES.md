@@ -11,7 +11,7 @@ project file, the documents describing its stack (one Inference document per way
 of serving its models), and the event log. The stack is run
 by the host-installed [`xynoros` launcher](https://github.com/xynoros/cli)
 (a single static binary), which *pulls* the published, attested
-`ghcr.io/xynolog/xynolog-*` images the documents name and mounts into
+`ghcr.io/xynoros/xynolog-*` images the documents name and mounts into
 each one the configuration it writes from them — KB repos build no images of
 their own (see [Container Images](operator/administration/IMAGES.md)).
 

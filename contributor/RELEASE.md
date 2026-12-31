@@ -4,7 +4,7 @@ Each repository releases on its own, by its own workflow:
 
 | Repository | What it publishes | Published by |
 |---|---|---|
-| [images](https://github.com/xynoros/images) | The seven service images, to `ghcr.io/xynolog` | [`publish-service-images.yml`](https://github.com/xynoros/images/blob/main/.github/workflows/publish-service-images.yml), dispatched at the release's `v*` tag |
+| [images](https://github.com/xynoros/images) | The seven service images, to `ghcr.io/xynoros` | [`publish-service-images.yml`](https://github.com/xynoros/images/blob/main/.github/workflows/publish-service-images.yml), dispatched at the release's `v*` tag |
 | [cli](https://github.com/xynoros/cli/blob/main/README.md#releasing) | The `xynoros` launcher's archives for macOS, Linux and Windows, its `.deb` and `.rpm` packages, checksums and SBOMs, on a GitHub Release | [`publish.yml`](https://github.com/xynoros/cli/blob/main/.github/workflows/publish.yml), dispatched at the release's `v*` tag |
 | [homebrew-xynoros](https://github.com/xynoros/homebrew-xynoros) | The `xynoros` formula, which builds the launcher from the cli commit it names | a pull request that moves the formula |
 

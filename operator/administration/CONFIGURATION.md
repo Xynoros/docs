@@ -53,15 +53,15 @@ metadata:
 spec:
   logLevel: info
   gateway:
-    image: ghcr.io/xynolog/xynolog-gateway:26.12.1
+    image: ghcr.io/xynoros/xynolog-gateway:26.12.3
     resources: { limits: { memory: 2G } }
     port: 4000
     publicURL: http://localhost:4000
   dispatcher:
-    image: ghcr.io/xynolog/xynolog-dispatcher:26.12.1
+    image: ghcr.io/xynoros/xynolog-dispatcher:26.12.3
     resources: { limits: { memory: 2G } }
   archivist:
-    image: ghcr.io/xynolog/xynolog-archivist:26.12.1
+    image: ghcr.io/xynoros/xynolog-archivist:26.12.3
     resources: { limits: { memory: 2G } }
   messaging:
     jobs: { type: jetstream }
@@ -89,7 +89,7 @@ The issuer is chosen the same way, one level up: the KnowledgeBase names the iss
 
 ### Images
 
-Every container the launcher runs from a document runs the `image` that document names, as a registry names it. `xynoros init` writes `ghcr.io/xynolog/xynolog-<service>:<release>` for each of Xynolog's services, the images release the launcher itself was released with, and for each daemon a release pinned by its digest, `name:tag@sha256:<digest>`: the tag says which release, and the digest names its exact bytes, which a tag moved later cannot change. A document is written once, and a newer launcher leaves it as it is: to run another release, name it in the document ([Upgrading a stack](MAINTENANCE.md#upgrading-a-stack)). Every start pulls the images of Xynolog's services, so a moving tag such as `latest`, where you write one, brings the newest.
+Every container the launcher runs from a document runs the `image` that document names, as a registry names it. `xynoros init` writes `ghcr.io/xynoros/xynolog-<service>:<release>` for each of Xynolog's services, the images release the launcher itself was released with, and for each daemon a release pinned by its digest, `name:tag@sha256:<digest>`: the tag says which release, and the digest names its exact bytes, which a tag moved later cannot change. A document is written once, and a newer launcher leaves it as it is: to run another release, name it in the document ([Upgrading a stack](MAINTENANCE.md#upgrading-a-stack)). Every start pulls the images of Xynolog's services, so a moving tag such as `latest`, where you write one, brings the newest.
 
 An image of Xynolog's runs only when a release built it: `xynoros start` verifies its build provenance first, and runs it by its digest ([What `xynoros start` checks](IMAGES.md#what-xynoros-start-checks)).
 
@@ -278,7 +278,7 @@ metadata:
 spec:
   logLevel: info
   worker:
-    image: ghcr.io/xynolog/xynolog-worker:26.12.1
+    image: ghcr.io/xynoros/xynolog-worker:26.12.3
     resources:
       limits:
         memory: 2G
