@@ -100,7 +100,7 @@ The single write gateway. Bus commands (`mark:create-request`, `mark:commit`, `y
 
 ### Browser (archivist)
 
-The read actor for the record — resources, annotations, events, history, entity-type and tag-schema listings, the engines, profiles, directory browse — answered from the event log, the materialized views and the working tree. Anything that needs the graph, the vector index or an embedding is retrieval, and the librarian's. Directory browse lists a directory of the working tree and marks the files that a resource holds, under a path-confinement invariant: every resolved path stays within the knowledge base's root.
+The read actor for the record — resources, annotations, conversations and the runs of models in them, events, history, entity-type and tag-schema listings, the engines, profiles, directory browse — answered from the event log, the materialized views and the working tree. Anything that needs the graph, the vector index or an embedding is retrieval, and the librarian's. Directory browse lists a directory of the working tree and marks the files that a resource holds, under a path-confinement invariant: every resolved path stays within the knowledge base's root.
 
 ### CloneTokenManager (archivist)
 
@@ -108,7 +108,7 @@ The clone-token lifecycle in the yield flow: issue a 15-minute in-memory token, 
 
 ### Gatherer (librarian)
 
-Context assembly for the gather flows: queries views, graph, and vectors, reads content bytes from the archivist, and emits the assembled context back onto the bus for the Generator and Linker Agents. Beside it the librarian answers `gather:referenced-by-requested` from the graph: the annotations elsewhere that refer to a resource.
+Context assembly for the gather flows: queries views, graph, and vectors, reads content bytes from the archivist, and emits the assembled context back onto the bus for the Generator and Linker Agents. Beside it the librarian answers `gather:referenced-by-requested` from the graph: the annotations elsewhere that refer to a resource, and the conversations that have it, as a message or as a text given to a model.
 
 ### Matcher (librarian)
 
@@ -116,7 +116,7 @@ Candidate search and scoring for the match flow: retrieves candidates by name, e
 
 ### Weaver (projection pipeline)
 
-Follows the record and keeps the graph projection in sync; beyond the bus and the Archivist's own surface, where it reads the record by position, its single privileged attachment is Neo4j. It is a follower of the record ([TRANSPORT-CONTRACT.md § What repairs a passing frame](https://github.com/xynolog/protocol/blob/main/contract/TRANSPORT-CONTRACT.md#what-repairs-a-passing-frame)): a cursor for each resource's log, kept on its container's own disk and moved only by taking the next event, and a sweep of the record at its start and each time its stream opens again. One resource's events are applied a run at a time and in the order they were recorded, resources beside one another; each run emits `weave:applied`, and the `when_applied` barrier lets graph readers wait out projection lag. Once its first sweep is done it reconciles the graph against the views; `weave:rebuild` is the rebuild command.
+Follows the record and keeps the graph projection in sync; beyond the bus and the Archivist's own surface, where it reads the record by position, its single privileged attachment is Neo4j. It is a follower of the record ([TRANSPORT-CONTRACT.md § What repairs a passing frame](https://github.com/xynolog/protocol/blob/main/contract/TRANSPORT-CONTRACT.md#what-repairs-a-passing-frame)): a cursor for each resource's log and each conversation's, kept on its container's own disk and moved only by taking the next event, and a sweep of the record at its start and each time its stream opens again. One resource's events are applied a run at a time and in the order they were recorded, resources beside one another; each run emits `weave:applied`, and the `when_applied` barrier lets graph readers wait out projection lag. Once its first sweep is done it reconciles the graph against the views; `weave:rebuild` is the rebuild command.
 
 ### Smelter (projection pipeline)
 

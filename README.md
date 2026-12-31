@@ -28,7 +28,7 @@ You run a knowledge base, on your own machine or for others.
 - [Deploying Xynolog](operator/administration/DEPLOYMENT.md): on your machine, on a hosted machine, or on a platform of your own
 - [The service catalog](operator/services/OVERVIEW.md) and [container topology](operator/CONTAINER-TOPOLOGY.md): what a stack is made of
 - [Administration](operator/README.md#configuring-and-securing): configuration, authentication, security, observability, backup, scaling, troubleshooting
-- [What is in a knowledge base](operator/PROJECT-LAYOUT.md), and [reading its record with nothing running](https://github.com/xynolog/docs/blob/main/FILES-YOU-OWN.md#reading-it-with-no-xynolog-running)
+- [What is in a knowledge base](operator/PROJECT-LAYOUT.md), and [reading its record with nothing running](https://github.com/xynolog/docs/blob/main/FILES-YOU-OWN.md#reading-it-with-no-xynos-logos-running)
 - [xynoros-local](skills/xynoros-local/SKILL.md): a skill with which an agent runs a stack for you
 
 ## Contributor

@@ -61,7 +61,7 @@ There are seven images, `xynolog-gateway`, `xynolog-dispatcher`, `xynolog-archiv
 /usr/local/bin/xynolog-<service> --config /etc/xynolog/<service>.json
 ```
 
-`tini` runs it, through [`boot.sh`](https://github.com/xynoros/images/blob/main/shared/boot.sh), which starts the service under the supervisor when `XYNOLOG_SUPERVISE` is set, as the launcher sets it for the containers it runs, and starts it alone otherwise.
+`tini` starts [`xynolog-supervisor`](https://github.com/xynoros/images/blob/main/packages/rust/supervisor/README.md) with that command. When `XYNOLOG_SUPERVISE` is set, as the launcher sets it for the containers it runs, the supervisor runs the service under it. Otherwise it becomes the service. The same program makes the image's health check.
 
 ## The launcher's Go module
 
