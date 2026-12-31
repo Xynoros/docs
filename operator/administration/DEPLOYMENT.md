@@ -7,7 +7,7 @@ A deployment of Xynolog is a handful of Xynoros's container images, the infrastr
 | Where the stack runs | Who brings it up | Start here |
 |---|---|---|
 | Your own machine | The launcher: `xynoros start` | [Running knowledge bases on your computer](../LOCAL-XYNOLOG.md) |
-| A hosted machine, in a GitHub Codespace | The launcher: `xynoros start --runtime codespace` | [Knowledge Bases](../../KNOWLEDGE-BASES.md) |
+| A hosted machine, in a GitHub Codespace | The launcher: `xynoros start --runtime codespace` | [Run in a GitHub Codespace](#on-a-hosted-machine) |
 | Your own platform: Kubernetes, OpenShift, a cloud's container service, machines on premises | You | [Your own platform](#your-own-platform), below |
 
 ### On your own machine
@@ -28,9 +28,36 @@ A laptop has no scheduler, and `xynoros start` exits once the stack is up. So on
 
 ### On a hosted machine
 
-`xynoros start --runtime codespace` runs the same stack in a GitHub Codespace. The launcher on your machine creates or resumes the codespace and forwards the knowledge base and its issuer to `localhost`. Inside the codespace, the codespace's own launcher runs the stack with Docker, exactly as on a laptop. Many can run at once, each forwarded to its own local port.
+The launcher on your machine creates or resumes a GitHub Codespace, waits for the stack to start there under Docker and forwards the knowledge base and its sign-in service to your machine.
 
-This is the smallest remote deployment, and it shows the shape of every larger one. The stack runs on a machine in a datacenter, next to the knowledge base's repository. The people and agents who work in it reach it over the network, from their own machines. An organization doing this work in earnest runs that same shape on infrastructure it controls, sized for its own corpus and its own analysts.
+Install the [Xynoros launcher](../../QUICK-START.md#1-install) and [GitHub CLI](https://cli.github.com/). Sign in to `gh` with the `codespace` scope. For the [empty template](https://github.com/Xynoros/kb-template), set `ANTHROPIC_API_KEY` as a [Codespaces user secret](https://github.com/settings/codespaces) and give the repository access before creating the codespace. For another project, check its README for prerequisites and any instructions for starting it with `gh` directly.
+
+#### Start and sign in
+
+Run these commands on your own machine. To use another repository with a [Codespaces configuration](../PROJECT-LAYOUT.md#from-a-template), replace `Xynoros/kb-template` throughout.
+
+```bash
+xynoros start --runtime codespace --repo Xynoros/kb-template
+```
+
+The startup summary lists the codespace and its local ports. The launcher uses 4000 for the knowledge base and 8080 for Keycloak, or the next free port above each. You can work in several knowledge bases at once. Check the connection with `xynoros status --repo Xynoros/kb-template` and list your codespaces with `gh codespace list`.
+
+A new stack has no users. Create the first account with your email address and enter a password when prompted. Then approve the sign-in code in your browser and give your name on first sign-in.
+
+```bash
+xynoros useradd --repo Xynoros/kb-template --email you@example.com
+xynoros login --repo Xynoros/kb-template
+```
+
+#### Stop or delete the codespace
+
+```bash
+xynoros stop --repo Xynoros/kb-template
+```
+
+This stops the codespace and both port forwards. Compute charges stop, but storage can still incur charges until deletion. By default, the launcher requests deletion after 30 days stopped. You can change the retention period with `--retention-period` when you create the codespace.
+
+**Save any changes you want to keep outside the codespace before deleting it.** To delete it immediately, run `xynoros stop --repo Xynoros/kb-template --delete`. The launcher can find the codespace by repository even if setup failed before it saved a local record.
 
 ### On your own platform
 

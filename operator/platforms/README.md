@@ -11,7 +11,7 @@ The [`xynoros` launcher](https://github.com/xynoros/cli/blob/main/README.md) run
 | macOS | Apple `container`, Docker Desktop or Podman | [Running knowledge bases on your computer](../LOCAL-XYNOLOG.md) |
 | Linux | Docker or Podman | [Running knowledge bases on your computer](../LOCAL-XYNOLOG.md) |
 | Windows | Docker Desktop, on its WSL2 backend | [Xynolog on Windows](WINDOWS.md): inside WSL2, or as `xynoros.exe` |
-| GitHub Codespaces | Docker, inside the codespace | `xynoros start --runtime codespace`, from any of the above: [Knowledge Bases](../../KNOWLEDGE-BASES.md) |
+| GitHub Codespaces | Docker, inside the codespace | [Run the launcher from any of the systems above](../administration/DEPLOYMENT.md#on-a-hosted-machine) with `xynoros start --runtime codespace` |
 
 `--runtime` names the runtime for one command, and `xynoros settings runtime` sets it for the machine.
 

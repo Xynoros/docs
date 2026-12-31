@@ -121,16 +121,34 @@ Each of the two resources has a stream, and so does the one person who has writt
 
 ## Creating one
 
+Give the knowledge base its own Git repository, separate from the launcher and service source code. The launcher pulls the [published container images](administration/IMAGES.md) and supplies their configuration at startup. You don’t need to build any images.
+
+### From scratch
+
 ```bash
 mkdir my-kb && cd my-kb
 xynoros init
 ```
 
-`xynoros init` runs `git init` if the directory is not already a git repository, and stages what it wrote.
+`xynoros init` runs `git init` if needed, validates the stack documents before writing them and stages the new files. The knowledge base’s permanent `did:web` identity comes from `--domain`, a GitHub origin or an interactive prompt. For example, a GitHub origin of `owner/my-kb` supplies `owner.github.io:my-kb`.
+
+For a noninteractive start in an empty directory, replace the example domain with your own. This example uses Anthropic for inference and Ollama for embeddings. See the [Quick Start](../QUICK-START.md#2-configure-settings) for credentials and a local model option.
+
+```bash
+xynoros init --yes --domain example.com:my-kb --inference anthropic --embedding ollama:nomic-embed-text
+```
+
+Use `--model` to select a specific inference model. With `--yes`, you can omit `--domain` only when the launcher can derive the identity from the GitHub origin.
+
+### From a template
+
+Choose **Use this template** on [Xynoros/kb-template](https://github.com/Xynoros/kb-template) to create a new repository on GitHub. To inspect the empty template locally, clone it with `git clone https://github.com/Xynoros/kb-template.git`.
+
+To start a new knowledge base locally with the template’s stack configuration, run `xynoros init --from-template --devcontainer` in a fresh directory. The launcher gives the knowledge base its own identity. The optional `--devcontainer` flag also copies the files needed to [run in a GitHub Codespace](administration/DEPLOYMENT.md#on-a-hosted-machine).
 
 ## Related
 
 - [Running knowledge bases on your computer](LOCAL-XYNOLOG.md): starting a stack for a knowledge base
 - [Configuration](administration/CONFIGURATION.md): what the project file and the stack's documents hold
 - [Where a knowledge base lives on disk](../architecture/FILESYSTEM.md): the event log, the views, and what rebuilds what
-- [Knowledge Bases](../KNOWLEDGE-BASES.md) covers community projects and how to start your own.
+- [Xynoplex](https://github.com/Xynoplex/knowledge-bases) lists public knowledge bases you can clone and run.

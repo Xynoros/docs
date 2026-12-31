@@ -6,7 +6,7 @@ To try a change in a running stack, build the images from a checkout of [xynoros
 
 - **Host tools**: GNU Make 3.81 or newer, Bash, Git, curl, and Apple `container`, Docker or Podman. Language toolchains run in containers.
 - **The checkouts**, side by side, each cloned with `--recurse-submodules`: `images` and `cli`, and `sdk` beside them, which both build against unless given a bundle.
-- **A knowledge base to run against.** Clone [`kb-template`](https://github.com/xynoros/kb-template), or see [Knowledge Bases](../KNOWLEDGE-BASES.md) for others.
+- **A knowledge base to run against.** Clone [`kb-template`](https://github.com/xynoros/kb-template), or choose a [public knowledge base from Xynoplex](https://github.com/Xynoplex/knowledge-bases).
 
 ## The loop
 
