@@ -86,7 +86,7 @@ A second worker, with models of its own for the jobs you choose, is [`xynoros wo
 ## Try it
 
 1. **Test it with nothing running.** The test plays the gateway, the dispatcher and the record over the SDK's doubles (`worker-jobs/src/testing.rs`), hands a job over by a real claim, and gives it a model that the test scripts. The tests in `worker-jobs/tests/jobs/mark` hold what a job asks, commits, checkpoints and reports, and how it ends: `kinds.rs` what is said of every kind, `pieces.rs` the walk over a text, `cancelling.rs` where a job stops, and a file of a kind's own, such as `tagging.rs`, what only that kind does. In images, `make test-rust` runs them. `prompt_cases.rs` and `parser_cases.rs` run Protocol's tables, and fail on a prompt or a reading that isn't what Protocol states.
-2. **Build its image**: `make worker` in images, which tags `ghcr.io/xynolog/xynolog-worker:local`.
+2. **Build its image**: `make worker` in images, which tags `ghcr.io/xynoros/xynolog-worker:local`.
 3. **Run it.** Name that image in the workers' document, whose path `xynoros settings worker --path` prints, and start the worker again. No release built a `:local` image, so it runs unverified, and the start says so ([Local development](LOCAL-DEVELOPMENT.md)).
 
    ```bash

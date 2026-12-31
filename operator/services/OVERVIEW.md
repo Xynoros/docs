@@ -6,7 +6,7 @@ For how the containers connect, see [Container Topology](../CONTAINER-TOPOLOGY.m
 
 ## Xynolog's own images
 
-All seven are published to `ghcr.io/xynolog/`, for `linux/amd64` and `linux/arm64`. See [Container Images](../administration/IMAGES.md) for tags and for verifying one.
+All seven are published to `ghcr.io/xynoros/`, for `linux/amd64` and `linux/arm64`. See [Container Images](../administration/IMAGES.md) for tags and for verifying one.
 
 | Service | Image | Port | Built from | What it does |
 |---|---|---|---|---|

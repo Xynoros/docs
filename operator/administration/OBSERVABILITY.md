@@ -191,12 +191,14 @@ If Jaeger only knows about itself (`jaeger-all-in-one`), no Xynolog
 process has exported spans. Most likely causes:
 
 1. `OTEL_EXPORTER_OTLP_ENDPOINT` is set but unreachable — verify with
-   `container exec xynolog-<kb>-gateway wget -qO- http://...:4318` from
-   inside the gateway container (`<kb>` is the knowledge base's did:web
-   domain made safe for a name: [the launcher's names](../services/OVERVIEW.md#the-launchers-names)).
+   `container run --rm busybox wget -qO- http://...:4318`, from a
+   container of its own, as Xynolog's images have no `wget`. Any answer,
+   an HTTP error included, means it is reachable.
 2. `OTEL_SDK_DISABLED=true` is set on the process, or neither
    `OTEL_EXPORTER_OTLP_ENDPOINT` nor `OTEL_CONSOLE_EXPORTER=true` is: check
-   with `container exec xynolog-<kb>-gateway env | grep OTEL_`.
+   with `container inspect xynolog-<kb>-gateway | grep -o '"OTEL_[^"]*"'`
+   (`<kb>` is the knowledge base's did:web domain made safe for a name:
+   [the launcher's names](../services/OVERVIEW.md#the-launchers-names)).
 
 If services appear but every trace is single-service (no cross-service
 propagation), a service between them exports nothing: one that installs
