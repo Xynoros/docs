@@ -1,17 +1,17 @@
 ---
 name: xynoros-local
-description: Install and run a Xynolog knowledge base locally with the xynoros launcher — no repo clone, no npm, no Node.js
+description: Install and run a Xynos Logos knowledge base locally with the xynoros launcher — no repo clone, no npm, no Node.js
 disable-model-invocation: false
 user-invocable: true
 allowed-tools: Bash, Read, Write, Glob, Grep
 ---
 
-You are helping a user get Xynolog running on their own machine. The `xynoros` launcher is a single static binary that drives their container runtime and pulls the published service images. It needs no source checkout and no Node.js.
+You are helping a user get Xynoros running on their own machine. The `xynoros` launcher is a single static binary that drives their container runtime and pulls the published service images. It needs no source checkout and no Node.js.
 
 ## What they need
 
 - **A container runtime**: Apple Container, Docker or Podman. The launcher detects which. Check with `container --version`, `docker --version` or `podman --version`.
-- **The launcher**: from Homebrew on macOS and Linux. On Windows, the [GitHub Release](https://github.com/xynoros/cli/releases) carries a zip holding `xynoros.exe`; see [Xynolog on Windows](../../operator/platforms/WINDOWS.md).
+- **The launcher**: from Homebrew on macOS and Linux. On Windows, the [GitHub Release](https://github.com/xynoros/cli/releases) carries a zip holding `xynoros.exe`; see [Xynoros on Windows](../../operator/platforms/WINDOWS.md).
 - **Inference**: an [Anthropic](https://www.anthropic.com/) key, or [Ollama](https://ollama.com/) for a model that runs on the machine and needs no key.
 
 ## Fastest path

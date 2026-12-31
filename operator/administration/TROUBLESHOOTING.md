@@ -1,6 +1,8 @@
 # Troubleshooting
 
-Diagnosing a Xynolog stack: reading logs, checking health, and resolving the failures that actually happen.
+[Operator guide](../README.md) · [All guides](../../README.md)
+
+Diagnosing a Xynoros stack: reading logs, checking health, and resolving the failures that actually happen.
 
 This guide is written for a stack the launcher runs. On [your own platform](DEPLOYMENT.md#your-own-platform) the failures are the same, and your platform's logs and probes stand in for the launcher's commands.
 
@@ -12,7 +14,7 @@ Almost every investigation starts here:
 
 ```bash
 xynoros status                     # What is up, and what is healthy
-xynoros logs                       # Follow the Xynolog services
+xynoros logs                       # Follow the Xynoros services
 xynoros logs --service gateway     # Follow one
 ```
 
@@ -20,13 +22,13 @@ xynoros logs --service gateway     # Follow one
 
 `xynoros status --verbose` adds the launcher's own paths on this machine (its state, its log, the staged configs, the model cache), and each knowledge base's stores with what each takes on disk. Orphaned state is called out with the `clean` command that removes it.
 
-`xynoros logs` follows the Xynolog services, each line prefixed with its service. With `--service` it follows any one of [the launcher's names](../services/OVERVIEW.md#the-launchers-names), infrastructure included. Ctrl-C stops the following, not the stack.
+`xynoros logs` follows the Xynoros services, each line prefixed with its service. With `--service` it follows any one of [the launcher's names](../services/OVERVIEW.md#the-launchers-names), infrastructure included. Ctrl-C stops the following, not the stack.
 
 Containers run without `--rm`, deliberately: a crashed container stays inspectable and its logs survive. If a service shows as `exited`, its logs are still there.
 
 ## Reaching into a container
 
-The launcher has no `exec` verb, and Xynolog's own images have no shell for your container engine to start. Read a service's log with `xynoros logs`, and look at its container from outside with the engine. A knowledge base's containers are named `xynolog-<kb>-<product>`, where `<kb>` is its did:web domain made safe for a name; the shared ones, such as Keycloak, are `xynolog-<name>`, and a worker is `xynolog-worker-<name>` ([the launcher's names](../services/OVERVIEW.md#the-launchers-names)):
+The launcher has no `exec` verb, and Xynoros service images have no shell for your container engine to start. Read a service's log with `xynoros logs`, and look at its container from outside with the engine. A knowledge base's containers are named `xynolog-<kb>-<product>`, where `<kb>` is its did:web domain made safe for a name; the shared ones, such as Keycloak, are `xynolog-<name>`, and a worker is `xynolog-worker-<name>` ([the launcher's names](../services/OVERVIEW.md#the-launchers-names)):
 
 ```bash
 xynoros logs --service gateway
@@ -71,7 +73,7 @@ See [CONFIGURATION.md](CONFIGURATION.md) for where each of these comes from.
 
 ### `xynoros start` refuses at the identity preflight
 
-A start proves every account and every sign-in client at the issuer before it starts anything, and refuses rather than start services that cannot authenticate. In a realm the launcher runs it first brings Xynolog's own accounts up to date by itself ([At the issuer](AUTHENTICATION.md#at-the-issuer)), so a refusal there is about something a start leaves alone. It names the account, what is wrong, and the repair:
+A start proves every account and every sign-in client at the issuer before it starts anything, and refuses rather than start services that cannot authenticate. In a realm the launcher runs it first brings the Xynoros service accounts up to date by itself ([At the issuer](AUTHENTICATION.md#at-the-issuer)), so a refusal there is about something a start leaves alone. It names the account, what is wrong, and the repair:
 
 | What the start says | What to do |
 |---|---|
@@ -169,7 +171,7 @@ Two cases where you *are* on your own:
 - **`xynoros start --service gateway`** restarts one service without re-checking its dependencies. The gateway itself needs no database, but it does need the issuer: restart it while Keycloak is down and it cannot verify a token.
 - **A database somebody else runs** (`spec.database.external` in the issuer's document) is checked for reachability but never waited on. The launcher does not own its lifecycle.
 
-Xynolog keeps no schema of its own here — this PostgreSQL is Keycloak's. See the [Database Guide](DATABASE.md).
+Xynoros keeps no schema of its own here — this PostgreSQL is Keycloak's. See the [Database Guide](DATABASE.md).
 
 ### Port already in use
 
@@ -350,7 +352,7 @@ Scrub secrets before attaching any of it: `JWT_SECRET`, `XYNOLOG_OIDC_CLIENT_SEC
 ## Related
 
 - [Observability](OBSERVABILITY.md) — traces, metrics, and the `busLog` timeline
-- [Database Guide](DATABASE.md) — the PostgreSQL Keycloak uses; Xynolog keeps no schema
+- [Database Guide](DATABASE.md) — the PostgreSQL Keycloak uses; Xynoros keeps no schema
 - [Configuration Guide](CONFIGURATION.md) — where every setting comes from
 - [Authentication](AUTHENTICATION.md) — the issuer, tokens and their lifetimes
 - [Container Topology](../CONTAINER-TOPOLOGY.md) — which container talks to which

@@ -1,8 +1,10 @@
 # Authentication
 
-Xynolog uses **bearer-only** authentication: every request authenticates with an `Authorization: Bearer` JWT (or, for media, a short-lived `?token=`). There are **no session cookies** — the gateway carries no ambient credentials, which is what lets CORS be fully open (`*`) and a KB be hosted on the public internet.
+[Operator guide](../README.md) · [All guides](../../README.md)
 
-See also [Security](SECURITY.md) for what Xynolog enforces and what it leaves to the issuer and the platform, [Secrets](../services/SECRETS.md) for how secrets reach services, and [Configuration](CONFIGURATION.md#the-issuer) for how a knowledge base names the issuer it trusts.
+Xynoros uses **bearer-only** authentication: every request authenticates with an `Authorization: Bearer` JWT (or, for media, a short-lived `?token=`). There are **no session cookies** — the gateway carries no ambient credentials, which is what lets CORS be fully open (`*`) and a KB be hosted on the public internet.
+
+See also [Security](SECURITY.md) for what Xynoros enforces and what it leaves to the issuer and the platform, [Secrets](../services/SECRETS.md) for how secrets reach services, and [Configuration](CONFIGURATION.md#the-issuer) for how a knowledge base names the issuer it trusts.
 
 ## Overview
 
@@ -264,7 +266,7 @@ Create the client yourself. It is the same client:
 - **The client-credentials grant enabled**, and nothing else: no browser flow, no password grant.
 - **A `kind` claim** of `agent`, a **`name`**, what the worker is called here, and an **`aud`** carrying this knowledge base's resource identifier ([At the issuer](#at-the-issuer)). It needs no role, and must not carry `xynolog-service`.
 
-The worker's assertion names the client as its `iss` and its `sub`, and the issuer's token endpoint as its `aud`, so the issuer must accept that audience. Its whole shape is [`protocol/definitions/tables/session/client_assertion_cases.ml`](https://github.com/xynolog/protocol/blob/main/definitions/tables/session/client_assertion_cases.ml). A worker written with any Xynolog SDK (TypeScript, Python, Rust, Go or Kotlin) signs it, each SDK held to that table, so a participant's own worker is admitted the same way as Xynolog's.
+The worker's assertion names the client as its `iss` and its `sub`, and the issuer's token endpoint as its `aud`, so the issuer must accept that audience. Its whole shape is [`protocol/definitions/tables/session/client_assertion_cases.ml`](https://github.com/xynolog/protocol/blob/main/definitions/tables/session/client_assertion_cases.ml). A worker written with any Xynos Logos SDK (TypeScript, Python, Rust, Go or Kotlin) signs it, each SDK held to that table, so a participant's own worker is admitted the same way as the Xynoros Worker.
 
 To revoke, delete the client.
 
@@ -295,11 +297,11 @@ The record names a worker's work by its account, `agents:<subject>`, so two peop
 
 ### At the issuer
 
-These decisions sit in the realm: who may register, which domains are admitted, how long an access token lives, and whether an account is enabled. Xynolog enforces none of them and cannot compensate for them.
+These decisions sit in the realm: who may register, which domains are admitted, how long an access token lives, and whether an account is enabled. Xynoros enforces none of them and cannot compensate for them.
 
 Two of those the launcher does write into the realm it creates, rather than inherit, so they are decisions someone can read back rather than Keycloak defaults that move with an upgrade — the access token lifetime in the table above, and the **user profile**. The profile requires `firstName` and `lastName`, so a person an administrator created an account for is asked for their own name at first sign-in. Keycloak composes the `name` claim from those two, and that claim is what every annotation and resource they author is attributed to; `xynoros useradd` deliberately sets no display name, because splitting one typed string on a space gets "Mary Jane" and "van der Berg" wrong.
 
-An operator federating a **different** issuer owes Xynolog the following. Everything else above is this realm's shape, not a requirement of the gateway.
+An operator federating a **different** issuer owes Xynoros the following. Everything else above is this realm's shape, not a requirement of the gateway.
 
 **Every token the gateway accepts:**
 
@@ -317,11 +319,11 @@ An operator federating a **different** issuer owes Xynolog the following. Everyt
 
 **For people to sign in at all**, the issuer needs two public clients. `xynolog-cli` supports the device grant, for `xynoros login`. `xynolog-browser` is what an application signs a person in as, through their web browser: it supports the authorization code flow, with PKCE required and the implicit flow off. A desktop application takes the answer to a sign-in at a loopback address, on whatever port is free ([RFC 8252 § 7.3](https://www.rfc-editor.org/rfc/rfc8252#section-7.3)), so that client's redirect URIs cover `http://localhost` and `http://127.0.0.1` at any port. A web application needs its own address on the client twice: as a redirect URI, and as a web origin, because the page exchanges the code for its tokens itself. In a realm the launcher runs, add both in Keycloak's admin console; the launcher removes neither.
 
-**Each Xynolog service needs its own client**, not one shared between them: the archivist, dispatcher, gateway, librarian, smelter, weaver and worker each authenticate as themselves, and a shared credential would let any one of them act as any other. For the Keycloak the launcher runs, named by `spec.issuer.shared`, the launcher creates all seven in the knowledge base's realm, with a client for each worker that is on. For an issuer at `spec.issuer.external` you create them there and supply each secret as `XYNOLOG_OIDC_CLIENT_SECRET_<SERVICE>` — but the worker's: the worker proves itself with a key, signing each sign-in (a JWT client assertion, RFC 7523), so its client, `xynolog-worker-<name>`, authenticates by signed JWT and holds the public key `xynoros worker key --worker <name>` prints. There is one for each worker you switch on, and you disable it when you switch the worker off. See [Maintenance](MAINTENANCE.md) for rotation.
+**Each Xynoros service needs its own client**, not one shared between them: the archivist, dispatcher, gateway, librarian, smelter, weaver and worker each authenticate as themselves, and a shared credential would let any one of them act as any other. For the Keycloak the launcher runs, named by `spec.issuer.shared`, the launcher creates all seven in the knowledge base's realm, with a client for each worker that is on. For an issuer at `spec.issuer.external` you create them there and supply each secret as `XYNOLOG_OIDC_CLIENT_SECRET_<SERVICE>` — but the worker's: the worker proves itself with a key, signing each sign-in (a JWT client assertion, RFC 7523), so its client, `xynolog-worker-<name>`, authenticates by signed JWT and holds the public key `xynoros worker key --worker <name>` prints. There is one for each worker you switch on, and you disable it when you switch the worker off. See [Maintenance](MAINTENANCE.md) for rotation.
 
 `xynoros start` checks every one of these against whatever issuer is configured and reports what it finds, so a federation that does not conform says so at startup rather than one 401 at a time. It refuses a service's account that lacks `xynolog-service` and a worker's that carries it, and warns of a worker with no `name`.
 
-In a realm the launcher runs, every start first brings Xynolog's own accounts up to date, and says what it changed: it creates a client the realm lacks, has the token of each service and of each worker, the granted ones too, say what is listed here, gives each of this machine's workers its present key, and locks the account of each that is off. It changes no person's account, no secret and no granted worker's key. It knows an account of this machine's by the key it last gave it: one that holds another key is somebody else's worker's, and the start leaves it and refuses. `xynoros identity sync` does the same without starting anything, and does what a start leaves to you: it adds the loopback redirect URIs, turns the implicit flow off, and sets the access-token lifetime to match `spec.issuer.shared`. A token already issued says what it said until it expires.
+In a realm the launcher runs, every start first brings the Xynoros service accounts up to date, and says what it changed: it creates a client the realm lacks, has the token of each service and of each worker, the granted ones too, say what is listed here, gives each of this machine's workers its present key, and locks the account of each that is off. It changes no person's account, no secret and no granted worker's key. It knows an account of this machine's by the key it last gave it: one that holds another key is somebody else's worker's, and the start leaves it and refuses. `xynoros identity sync` does the same without starting anything, and does what a start leaves to you: it adds the loopback redirect URIs, turns the implicit flow off, and sets the access-token lifetime to match `spec.issuer.shared`. A token already issued says what it said until it expires.
 
 ### API
 
@@ -350,8 +352,8 @@ In a realm the launcher runs, every start first brings Xynolog's own accounts up
 
 ## Related Documentation
 
-- [Security](SECURITY.md): what Xynolog enforces, and what it does not
+- [Security](SECURITY.md): what Xynoros enforces, and what it does not
 - [Secrets](../services/SECRETS.md): where the signing key and the service accounts' secrets are kept
-- [Deploying Xynolog](DEPLOYMENT.md): bringing an issuer of your own
+- [Deploying Xynoros](DEPLOYMENT.md): bringing an issuer of your own
 - [Database](DATABASE.md): the PostgreSQL Keycloak uses
 - [Configuration](CONFIGURATION.md#the-issuer): `spec.issuer`, and the Issuer document

@@ -1,5 +1,7 @@
 # Where a knowledge base lives on disk
 
+[Architecture guide](README.md) · [All guides](../README.md)
+
 A knowledge base's record lives in its own working tree: the resources, the event log, the
 messages of conversations and the texts read out of PDFs. Everything else is derived
 from that record and is kept outside the tree.
@@ -39,7 +41,7 @@ The full layout of the log and the views is
 ## Content
 
 Resources reference their content via a **representation's** `storageUri` (e.g.
-`file://README.md`) — Xynolog reads files where they live in the working tree rather than
+`file://README.md`) — Xynoros reads files where they live in the working tree rather than
 copying them into a separate store.
 
 A resource can hold several files. Each is a representation, with a `rel` that says what it is for
@@ -64,7 +66,7 @@ Events are append-only JSONL files, one line per event:
 
 The log is the history; a resource's current state is its stream replayed by the rules in
 [What each event changes](https://github.com/xynolog/protocol/blob/main/contract/ARCHIVIST.md#what-each-event-changes).
-Any program can apply them, with no Xynolog running.
+Any program can apply them, with no Xynoros running.
 
 Each resource's stream sits in one of 65,536 shards, chosen by a hash of the resource id and laid
 out as a two-level path (`ab/cd/`). So does the stream of each person and agent, by a hash of their

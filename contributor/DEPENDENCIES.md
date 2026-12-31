@@ -1,6 +1,8 @@
 # Dependencies
 
-How the dependencies of the services and the launcher are kept current, and what is checked of them. The SDK's are in Xynolog's [Dependencies](https://github.com/xynolog/docs/blob/main/contributor/DEPENDENCIES.md), with [how the SDK's packages depend on each other](https://github.com/xynolog/docs/blob/main/contributor/DEPENDENCIES.md#how-the-sdks-packages-depend-on-each-other).
+[Developer and contributor guide](README.md) · [All guides](../README.md)
+
+How the dependencies of the services and the launcher are kept current, and what is checked of them. The SDK's are in the [Xynos Logos dependency guide](https://github.com/xynolog/docs/blob/main/contributor/DEPENDENCIES.md), with [how the SDK's packages depend on each other](https://github.com/xynolog/docs/blob/main/contributor/DEPENDENCIES.md#how-the-sdks-packages-depend-on-each-other).
 
 ## Dependabot
 

@@ -1,42 +1,29 @@
 # Xynoros documentation
 
-Xynoros runs knowledge bases: the `xynoros` launcher and the services it starts, on your laptop, on a hosted machine, or on any host that runs containers. [Xynolog](https://github.com/xynolog/docs/blob/main/README.md) is the protocol they run, and the SDK that applications are built on.
+Xynoros is an open-source reference implementation of [Xynos Logos](https://xynolog.com), an open format and protocol for knowledge work. Xynoros provides the launcher and seven services. Your knowledge base lives in a Git repository that you control.
 
-The docs are organized by who is reading. A reader may be a person or an AI agent: nothing here is written for one and not the other.
+**[Try it with one paper](QUICK-START.md)** or [browse public knowledge bases on Xynoplex](https://github.com/Xynoplex/knowledge-bases).
 
-| You are | You want to | Start here |
-|---|---|---|
-| An **analyst** | Work in a knowledge base: read, annotate, link, and review what agents propose | [analyst/](analyst/README.md) |
-| An **operator** | Run a knowledge base: install, configure, deploy, secure, observe, back up | [operator/](operator/README.md) |
-| A **contributor** | Change the launcher or the services, or make a Worker do what you want | [contributor/](contributor/README.md) |
+<a id="analyst"></a><a id="contributor"></a><a id="operator"></a>
 
-New to all of it? The [Quick Start](QUICK-START.md) goes from nothing to a knowledge base on your machine, with a document in it. To start with a collection that already has content, [browse public knowledge bases on Xynoplex](https://github.com/Xynoplex/knowledge-bases).
+## Choose a guide
 
-## Analyst
+| What do you want to do? | Start here |
+| --- | --- |
+| **Try Xynoros on your laptop.** Run a local model, add a paper and review its first annotations. | [Quick Start](QUICK-START.md) |
+| **Work as an analyst.** Find a passage, check an agent’s annotation and link a claim to its source. | [Analyst guide](analyst/README.md) |
+| **Evaluate the architecture.** Trace a write, inspect the open format and check what the implementation guarantees. | [Architecture guide](architecture/README.md) |
+| **Operate a deployment.** Choose a host, set up access, investigate failures and test recovery. | [Operator guide](operator/README.md) |
+| **Develop or contribute.** Build an app, adapt a Worker or change a Xynoros service. | [Developer and contributor guide](contributor/README.md) |
+| **Deliver a collection to a customer.** Review the files and history, package a release and test it independently. | [Data vendor guide](operator/DELIVERY.md) |
 
-Use the launcher in a terminal, or connect an AI application to your knowledge base.
+## Evaluating Xynoros
 
-- [Working in a knowledge base](analyst/README.md): how the terminal and AI applications share a sign-in
-- [What an analyst does](analyst/FEATURES.md): finding and adding resources, annotating, references, generation
-- [Connecting an AI application](analyst/AI-APPLICATIONS.md)
+- **CTOs and engineering leads** can [follow one annotation through the system](architecture/README.md#follow-one-annotation), then review [what your platform must provide](operator/administration/DEPLOYMENT.md#what-your-platform-provides) and [which services can scale out](operator/administration/SCALING.md).
+- **Investors and industry analysts** can [check the evidence behind the implementation](architecture/README.md#what-you-can-verify). See what a customer keeps, who maintains the software and which claims have tests or formal proofs.
 
-## Operator
+## Already running a knowledge base?
 
-You run a knowledge base, on your own machine or for others.
+[Sign in](analyst/README.md#sign-in) · [Connect an AI assistant](analyst/AI-APPLICATIONS.md) · [Look up a command](https://github.com/xynoros/cli/blob/main/README.md) · [Diagnose a failure](operator/administration/TROUBLESHOOTING.md) · [Back up and restore](operator/administration/BACKUP.md)
 
-- [Running knowledge bases on your computer](operator/LOCAL-XYNOLOG.md), and [the launcher's manual](https://github.com/xynoros/cli/blob/main/README.md) for every command and setting
-- [Deploying Xynolog](operator/administration/DEPLOYMENT.md): on your machine, on a hosted machine, or on a platform of your own
-- [The service catalog](operator/services/OVERVIEW.md) and [container topology](operator/CONTAINER-TOPOLOGY.md): what a stack is made of
-- [Administration](operator/README.md#configuring-and-securing): configuration, authentication, security, observability, backup, scaling, troubleshooting
-- [What is in a knowledge base](operator/PROJECT-LAYOUT.md), and [reading its record with nothing running](https://github.com/xynolog/docs/blob/main/FILES-YOU-OWN.md#reading-it-with-no-xynos-logos-running)
-- [xynoros-local](skills/xynoros-local/SKILL.md): a skill with which an agent runs a stack for you
-
-## Contributor
-
-You change the launcher or the services.
-
-- [CONTRIBUTING.md](https://github.com/xynoros/.github/blob/main/CONTRIBUTING.md): the branch and pull-request workflow
-- [Orientation](contributor/README.md): where the code lives. Then [local development](contributor/LOCAL-DEVELOPMENT.md), [Worker behavior](contributor/WORKER-BEHAVIOR.md), [testing](contributor/TESTING.md), [dependencies](contributor/DEPENDENCIES.md) and [releasing](contributor/RELEASE.md)
-- [How the services work inside](architecture/README.md)
-
-To build an application, a script or an agent, or to write a service of your own, read [Xynolog's docs](https://github.com/xynolog/docs/blob/main/README.md).
+The [Xynoros website](https://xynoros.com) gives an overview. The [Xynos Logos SDK guides](https://github.com/xynolog/docs/blob/main/builder/README.md) cover applications, scripts and agents. You’ll see `xynolog` in package names, commands from older releases and repository URLs.

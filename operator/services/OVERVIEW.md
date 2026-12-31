@@ -1,10 +1,14 @@
 # The services in a stack
 
-A Xynolog stack is seven of Xynolog's own container images and the infrastructure they need. This page is the one place their facts are stated: what each is, where it listens, what it reads, what it mounts and what it reaches. Other pages link here.
+[Operator guide](../README.md) · [All guides](../../README.md)
+
+A Xynoros stack includes seven service images and the infrastructure they need. This page is the one place their facts are stated: what each is, where it listens, what it reads, what it mounts and what it reaches. Other pages link here.
 
 For how the containers connect, see [Container Topology](../CONTAINER-TOPOLOGY.md). For what the actors inside them do, see [Knowledge System](../../architecture/KNOWLEDGE-SYSTEM.md).
 
-## Xynolog's own images
+<a id="xynologs-own-images"></a>
+
+## The seven service images
 
 All seven are published to `ghcr.io/xynoros/`, for `linux/amd64` and `linux/arm64`. See [Container Images](../administration/IMAGES.md) for tags and for verifying one.
 
@@ -45,7 +49,7 @@ Each row is a role a stack needs, and the technology the launcher runs for it. A
 | Role | What the launcher runs | Port | Who uses it |
 |---|---|---|---|
 | `identity` | Keycloak | 8080 | People and services sign in there; the gateway verifies every token against its keys |
-| `identity-store` | PostgreSQL | 5432 | Keycloak, and nothing else. Xynolog stores nothing in it ([Database](../administration/DATABASE.md)) |
+| `identity-store` | PostgreSQL | 5432 | Keycloak, and nothing else. Xynoros stores nothing in it ([Database](../administration/DATABASE.md)) |
 | `messaging` | NATS, with JetStream | 4222 | The dispatcher's job queue; the gateway's signal plane, when it is `nats` |
 | `graph` | Neo4j | 7687 (Bolt), 7474 (HTTP) | Librarian, weaver |
 | `vectors` | Qdrant | 6333 | Librarian, smelter |

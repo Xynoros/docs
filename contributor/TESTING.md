@@ -1,10 +1,12 @@
 # Testing
 
+[Developer and contributor guide](README.md) · [All guides](../README.md)
+
 The commands below run inside the appropriate tooling container or a provisioned CI runner;
 they are not instructions to install language SDKs on the host. Each repository's `Makefile`
 runs its suites that way: `make help` lists its targets.
 
-How the suites of the services and the launcher are organized and run, and what CI gates on. The SDK's own suites, and the conformance suites that hold any implementation to the protocol, are in Xynolog's [Testing](https://github.com/xynolog/docs/blob/main/contributor/TESTING.md).
+How the suites of the services and the launcher are organized and run, and what CI gates on. The SDK's own suites, and the conformance suites that hold any implementation to the protocol, are in the [Xynos Logos testing guide](https://github.com/xynolog/docs/blob/main/contributor/TESTING.md).
 
 ## The suites
 
@@ -97,4 +99,4 @@ Locally, run the suite for the code you changed. CI runs the whole matrix.
 - [Worker behavior](WORKER-BEHAVIOR.md#try-it): trying a change to what the Worker does
 - [Gateway testing](https://github.com/xynoros/images/blob/main/gateway/docs/TESTING.md): the gateway's own guide
 - [The conformance suites](https://github.com/xynolog/protocol/blob/main/conformance/README.md): what they are and how the harness works
-- [Xynolog's Testing](https://github.com/xynolog/docs/blob/main/contributor/TESTING.md): the SDK's suites and its test doubles
+- [Xynos Logos testing](https://github.com/xynolog/docs/blob/main/contributor/TESTING.md): the SDK's suites and its test doubles

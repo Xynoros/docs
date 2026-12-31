@@ -1,32 +1,43 @@
-# Working in a knowledge base
+<a id="working-in-a-knowledge-base"></a>
 
-An analyst works in a knowledge base: reads, annotates, links, and reviews what agents propose. An analyst may be a person or an AI agent.
+# Analyst guide
 
-What you do lands in the knowledge base's own repository, beside its sources: each annotation a W3C Web Annotation that names you, in a file you can read, diff and commit. See [Your knowledge base is files you own](https://github.com/xynolog/docs/blob/main/FILES-YOU-OWN.md).
+[All guides](../README.md) · [Quick Start](../QUICK-START.md) · [Connect an AI assistant](AI-APPLICATIONS.md)
 
-**[FEATURES.md](FEATURES.md)** takes you through the work, from finding a resource to annotating, linking and generating.
+You have a report and the studies it cites. You want a colleague to be able to follow a claim back to its source. Start with the passage, check the suggested matches and link the one you can support.
 
-## The terminal and AI applications
-
-Both write to the same record. You can start in one and pick up where you left off in the other.
-
-- **The terminal.** The launcher, `xynoros`, has a command for each step of the work, which a person or a script can run. [Its manual](https://github.com/xynoros/cli/blob/main/README.md) covers every one.
-- **An AI application.** `xynoros mcp` gives Claude Code, Claude Desktop or any other application that speaks the Model Context Protocol the same steps as tools. The application acts as you. See [Connecting an AI application](AI-APPLICATIONS.md).
-
-To build your own application, see the [builder docs](https://github.com/xynolog/docs/blob/main/builder/README.md).
+**Need a document to try this on?** [Add a paper and ask a Worker to mark concepts](../QUICK-START.md). If someone else runs your knowledge base, ask them for an account and start below.
 
 ## Sign in
 
-Whoever runs the knowledge base creates your account, with `xynoros useradd`.
+From the knowledge base directory, run the following commands. Approve the code in your browser and sign in with your account. The identity provider may ask for your name the first time.
 
-You sign in through the launcher. The first time you sign in, the identity provider asks for your name.
+```sh
+xynoros login
+xynoros browse
+```
 
-- **In the terminal,** `xynoros login` prints an address and a code, and opens the address in your web browser when you press Enter. Approve the code there. Run the command in the knowledge base's directory, or add `--repo <owner/name>` for one in a codespace.
-- **An AI application** uses the terminal's sign-ins, and reaches every knowledge base you are signed in to.
+The second command lists resources and their IDs. For a GitHub Codespace, add `--repo owner/name` to each command. The session renews while the identity provider allows it. Use `xynoros logout` to end it.
 
-A sign-in renews itself for as long as the identity provider allows. `xynoros logout` ends the terminal's, and with it an AI application's.
+## Check a reference
+
+1. **Find the source.** [Search the collection](FEATURES.md#find-a-resource) or [add a file](FEATURES.md#add-a-resource). For a scanned document, check the [language before upload](FEATURES.md#scans-and-the-language-they-are-in).
+2. **Read the passage.** Run `xynoros browse RESOURCE_ID --annotations`, replacing `RESOURCE_ID` with the ID from the listing. Compare a proposed reference with the original. You can [add a note](FEATURES.md#read-and-annotate) or [ask a Worker to find more references](FEATURES.md#let-a-worker-annotate-then-review).
+3. **Check the match.** A reference can mark a phrase before it has a destination. [Ask for candidates and inspect the context](FEATURES.md#references). If two papers have a similar title, check the authors and date before choosing one. Leave it unresolved if neither fits.
+4. **Link the evidence.** Use `xynoros bind` with the source, annotation and target IDs. Browse the source’s annotations again to confirm the link. A colleague can now follow the same reference.
+
+## The terminal and AI applications
+
+The terminal and an [MCP client](AI-APPLICATIONS.md) work on the same record. The client uses your existing sign-ins and acts as you. A Worker that takes a delegated job has its own identity. Check the author of an annotation when reviewing the result.
+
+[Follow changes as they happen](FEATURES.md#follow-what-happens) or [read the event log](https://github.com/xynolog/docs/blob/main/FILES-YOU-OWN.md) to see who did what. The record stays with the sources in Git.
+
+## Continue the work
+
+- [Define the concepts you track](FEATURES.md#entity-types-and-tag-schemas) or [generate a summary from a source](FEATURES.md#generate-a-resource-from-another).
+- [Prepare a collection for delivery](../operator/DELIVERY.md) or [build an application](../contributor/README.md).
+- [See all analyst commands and examples](FEATURES.md) and the [launcher manual](https://github.com/xynoros/cli/blob/main/README.md).
 
 ## If something is in the way
 
-- **A command, or an AI application, tells you to run `xynoros login`.** You have not signed in to that knowledge base, or the sign-in has ended.
-- **A stack on your own Mac will not come up.** The container runtime needs local network access: see [Local network access](../operator/LOCAL-XYNOLOG.md#local-network-access).
+If a tool asks you to sign in again, run `xynoros login` for that knowledge base. If the local stack won’t start, check [local network access on macOS](../operator/LOCAL-XYNOLOG.md#local-network-access) or [troubleshoot the stack](../operator/administration/TROUBLESHOOTING.md).

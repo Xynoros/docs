@@ -1,20 +1,14 @@
 # The database
 
-How the PostgreSQL in a Xynolog stack is provisioned and operated.
+[Operator guide](../README.md) · [All guides](../../README.md)
 
-**Xynolog itself stores nothing in it.** The gateway holds no database: it reads every caller's
-identity off their token and keeps no row. Resource and annotation data lives in [the event
-log](../PROJECT-LAYOUT.md#the-event-log), not here. The PostgreSQL in a Xynolog stack exists for **Keycloak**, the
-identity provider, which owns and manages the only schema in it.
-
-That is the whole shape of this document. If you came here looking for Xynolog's tables, there are
-none, and there is no ORM, no migration step and no schema of ours to evolve.
+Keycloak uses PostgreSQL for accounts and realms. Xynoros keeps the documents and annotations in the [knowledge base’s working tree](../PROJECT-LAYOUT.md#the-event-log). Recovery therefore has two parts, the identity database and the knowledge base files.
 
 ## Overview
 
 - **Engine**: PostgreSQL 15 (`postgres:15.18-alpine`, pinned by its digest, as the launcher writes it in the issuer's document)
 - **Owner**: Keycloak. It creates and migrates its own schema on first boot.
-- **Xynolog's schema**: none
+- **Xynoros schema**: none
 - **Why it is here at all**: the issuer's document, which describes the Keycloak the launcher runs
   for every knowledge base here, names a PostgreSQL in its `spec.database`, because Keycloak needs
   somewhere to keep accounts, realms and sessions.
@@ -29,15 +23,14 @@ points Keycloak at an empty database: their accounts stay in the old one.
 
 ## Where accounts live
 
-Xynolog keeps no user table. Every fact about a caller rides their token, and the gateway holds no
+Xynoros keeps no user table. Every fact about a caller rides their token, and the gateway holds no
 row of its own. What follows from that:
 
 - **Accounts live at the issuer.** Create them with `xynoros useradd`, which writes to Keycloak and
   nowhere else. Disable one with `--inactive`, restore it with `--active`.
 - **Revocation is disabling at the issuer**, bounded by the access token lifetime. See
   [Authentication](AUTHENTICATION.md).
-- **There is nothing of Xynolog's to back up here.** Losing this database loses Keycloak's accounts
-  and every knowledge base's realm. It loses no knowledge, and no Xynolog state.
+- **Back up accounts separately.** Losing this database loses Keycloak’s accounts and every knowledge base’s realm. The knowledge base files and event log live elsewhere.
 - **One knowledge base's accounts go with its realm.** `xynoros clean --store identity-store`
   deletes that knowledge base's realm from Keycloak, and leaves the database and every other realm
   in it. With no Keycloak running, the clean runs one for the delete and stops it again.
@@ -108,11 +101,11 @@ report itself healthy whatever state the database is in. Start at
   local development.
 - The launcher generates PostgreSQL's password and keeps it; no document names it. See
   [Secrets](../services/SECRETS.md).
-- The passwords in here are Keycloak's to hash and hold. Xynolog never sees a credential, and the
+- The passwords in here are Keycloak's to hash and hold. Xynoros never sees a credential, and the
   gateway has no connection through which it could.
 
 ## Related
 
 - [Container Topology](../CONTAINER-TOPOLOGY.md) — where PostgreSQL sits among the containers
-- [Authentication](AUTHENTICATION.md) — how identity works without a Xynolog user table
+- [Authentication](AUTHENTICATION.md) — how identity works without a Xynoros user table
 - [Configuration](CONFIGURATION.md#the-issuers-document) — the issuer's document and its `spec.database`

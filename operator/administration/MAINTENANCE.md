@@ -1,5 +1,7 @@
 # Maintenance
 
+[Operator guide](../README.md) · [All guides](../../README.md)
+
 Routine care of a running stack. For diagnosing a failure, see [Troubleshooting](TROUBLESHOOTING.md).
 
 A stack the launcher runs has no scheduled chores. What needs attention:
@@ -7,7 +9,7 @@ A stack the launcher runs has no scheduled chores. What needs attention:
 | Concern | When | Why |
 |---|---|---|
 | [The event log](#the-event-log-is-the-thing-to-protect) | Continuously | It is the system of record |
-| [Upgrades](#upgrading-a-stack) | When a version ships | New images; Xynolog has no schema to migrate |
+| [Upgrades](#upgrading-a-stack) | When a version ships | New images; Xynoros has no schema to migrate |
 | [Secret rotation](#secret-rotation) | On compromise, or by policy | Rotating a secret invalidates what it signed |
 | [Disk](#persistent-state-and-disk) | Occasionally | Stores grow, and orphaned ones accumulate |
 | [Logs](#log-review) | On a symptom | |
@@ -40,9 +42,9 @@ To copy a whole knowledge base out, or bring one back, see [Backup](BACKUP.md). 
 There is no schema migration: the gateway holds no database, and Keycloak manages its own schema. Upgrading is naming newer images, then stopping and starting:
 
 1. **Upgrade the launcher**: `brew upgrade xynoros`.
-2. **Name the images release it goes with** in every document that names one of Xynolog's images. A document is written once, at the release of the launcher that wrote it, and a newer launcher leaves it as it is.
+2. **Name the images release it goes with** in every document that names a Xynoros service image. A document is written once, at the release of the launcher that wrote it, and a newer launcher leaves it as it is.
    - **The workers' document** is this machine's, and serves every knowledge base here: `spec.worker.image` in the file `xynoros settings worker --path` names ([The workers' document](CONFIGURATION.md#the-workers-document)). If you never changed it, delete it, and `xynoros settings worker` writes it again and shows it: the release it names is the one the launcher goes with. `xynoros worker add` changes it too, so don't delete it once you have added a worker: its `spec.workers` is where they are.
-   - **The knowledge base's own**, [its stack's documents](CONFIGURATION.md#the-stacks-documents): write the same release into each Xynolog `image`.
+   - **The knowledge base's own**, [its stack's documents](CONFIGURATION.md#the-stacks-documents): write the same release into each Xynoros `image`.
 3. **Stop and start**, in each knowledge base:
 
    ```bash
@@ -67,11 +69,11 @@ Upgrade the workers with the launcher. The launcher makes a worker's account for
 
 ### From launcher 26.12.2 or older
 
-Up to 26.12.2 the launcher's command was `xynolog`, and Xynolog's images were at `ghcr.io/xynolog`. Now the command is `xynoros`, and the images are at `ghcr.io/xynoros` from 26.12.3 on. The launcher runs only images signed where these are published, so it refuses the older ones. Your data stays where it is.
+Up to 26.12.2 the launcher's command was `xynolog`, and the service images were at `ghcr.io/xynolog`. Now the command is `xynoros`, and the images are at `ghcr.io/xynoros` from 26.12.3 on. The launcher runs only images signed where these are published, so it refuses the older ones. Your data stays where it is.
 
 1. **Stop each stack** with the launcher you have: `xynolog stop`.
 2. **Replace the launcher:** `brew uninstall xynolog`, then `brew install xynoros/xynoros/xynoros`.
-3. **Name the new images** in every document that names one of Xynolog's, [as for any upgrade](#upgrading-a-stack). The address changes too, and a digest after the tag goes:
+3. **Name the new images** in each stack document that names a service image, [as for any upgrade](#upgrading-a-stack). The address changes too, and a digest after the tag goes:
 
    ```yaml
    image: ghcr.io/xynoros/xynolog-gateway:26.12.3   # before, ghcr.io/xynolog/xynolog-gateway:26.12.2
@@ -242,7 +244,7 @@ xynoros start
 Services write structured JSON to their output. The container runtime holds it, and a crashed service's container is kept so its log survives:
 
 ```bash
-xynoros logs                                    # the Xynolog services
+xynoros logs                                    # the Xynoros services
 xynoros logs --service gateway | grep -i error
 ```
 
