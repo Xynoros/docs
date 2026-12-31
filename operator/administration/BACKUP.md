@@ -29,8 +29,8 @@ A restore is `tar -xzf` plus registering the root. Any tool that reads tar can r
 xynoros export
 ```
 
-Writes the knowledge base's record: the content files, the event log and the texts read out of
-PDFs. Nothing derived is
+Writes the knowledge base's record: the content files, the messages of its conversations, the
+event log and the texts read out of PDFs. Nothing derived is
 included. The views, the graph and the vectors all rebuild from the record, and they
 live outside the knowledge base's directory anyway.
 
