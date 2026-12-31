@@ -54,7 +54,7 @@ The two 2-character folders come from a hash of the resource's id, the DID or th
 
 Commit all of it to git alongside your resource files, so the full history travels with the repository. A knowledge base last run by images 26.12.1 or older has a folder `events/` in place of `resources/`, and newer images don't start on it: [what to do first](administration/MAINTENANCE.md#from-images-26121-or-older).
 
-Each line is one JSON event, and each annotation in it a W3C Web Annotation, so the log reads with any JSON tool and no Xynolog running: [Your knowledge base is files you own](https://github.com/xynolog/docs/blob/main/FILES-YOU-OWN.md#reading-it-with-no-xynolog-running) has recipes.
+Each line is one JSON event, and each annotation in it a W3C Web Annotation, so the log reads with any JSON tool and no Xynolog running: [Your knowledge base is files you own](https://github.com/xynolog/docs/blob/main/FILES-YOU-OWN.md#reading-it-with-no-xynos-logos-running) has recipes.
 
 ### The texts of PDFs
 
