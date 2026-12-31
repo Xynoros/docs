@@ -68,14 +68,14 @@ The stack's documents, each a YAML document held to its schema in [`protocol/def
 
 Resource files (documents, images, PDFs, etc.) live anywhere in the project root except a hidden place: a path with a file or folder name that begins with `.`, such as `.github/page.md` or `notes/.draft.md`, is refused. Their location is recorded as a `file://`-prefixed URI in the event log. When you create a resource via the UI or CLI you choose where in the project to save it.
 
-Real KBs organise their content however suits the domain. Two examples:
+You can organise files to suit the domain. Here are two possible layouts.
 
-- **[semiont-gutenberg-kb](https://github.com/xynoplex/semiont-gutenberg-kb)** — public-domain literature, organised by author and work:
+- Public-domain literature, organised by author and work
   ```
   authors/Aeschylus/Four_Plays_by_Aeschylus/sections/Prologos.txt
   authors/Aeschylus/Four_Plays_by_Aeschylus/places/Scythian_steppe.md
   ```
-- A fictional family dataset, split by content type:
+- A fictional family dataset, split by content type
   ```
   bios/
   generated/
@@ -133,4 +133,4 @@ xynoros init
 - [Running knowledge bases on your computer](LOCAL-XYNOLOG.md): starting a stack for a knowledge base
 - [Configuration](administration/CONFIGURATION.md): what the project file and the stack's documents hold
 - [Where a knowledge base lives on disk](../architecture/FILESYSTEM.md): the event log, the views, and what rebuilds what
-- [Knowledge Bases](../KNOWLEDGE-BASES.md): the demo knowledge bases, and starting one of your own
+- [Knowledge Bases](../KNOWLEDGE-BASES.md) covers community projects and how to start your own.

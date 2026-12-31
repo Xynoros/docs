@@ -16,6 +16,9 @@ Either way the knowledge base answers at `http://localhost:4000` on Windows: WSL
   (`wsl --install` from an administrator PowerShell).
 - Docker Desktop on its WSL2 backend, running.
 - `git`.
+- An Anthropic API key for the [KB template](https://github.com/xynoros/kb-template)
+  used below. After installing the launcher, configure the key as described in
+  [step 2 of the Quick Start](../../QUICK-START.md#2-configure-settings).
 
 ## Inside WSL2
 
@@ -37,15 +40,16 @@ Either way the knowledge base answers at `http://localhost:4000` on Windows: WSL
    sudo install xynoros /usr/local/bin/xynoros
    ```
 
-3. **Clone the knowledge base inside WSL's own filesystem** — under your WSL home, not under
+3. **Clone the KB template inside WSL's own filesystem** — under your WSL home, not under
    `/mnt/c`. Containers mount the clone, and a mount from the Windows drive is slow and does not
    keep Linux file modes.
 
    ```bash
    cd ~
-   git clone https://github.com/xynoplex/gutenberg-kb.git
-   cd gutenberg-kb
-   xynoros start
+   git clone https://github.com/xynoros/kb-template.git
+   cd kb-template
+   xynoros start --config anthropic
+   xynoros useradd --email you@example.com
    ```
 
 4. **Sign in** with `xynoros login`. It prints an address and a code; open the address in your
@@ -69,13 +73,14 @@ Everything else is as [Running knowledge bases on your computer](../LOCAL-XYNOLO
    Then add `%LOCALAPPDATA%\Programs\xynoros` to your `PATH`. `xynoros version` answers from a new
    terminal.
 
-2. **Clone the knowledge base with its bytes as committed.** A knowledge base's events and
+2. **Clone the KB template with its bytes as committed.** A knowledge base's events and
    resources are addressed by their content, so Git must not rewrite their line endings:
 
    ```powershell
-   git clone -c core.autocrlf=false https://github.com/xynoplex/gutenberg-kb.git
-   cd gutenberg-kb
-   xynoros start
+   git clone -c core.autocrlf=false https://github.com/xynoros/kb-template.git
+   cd kb-template
+   xynoros start --config anthropic
+   xynoros useradd --email you@example.com
    ```
 
 3. **Sign in** with `xynoros login`. It prints an address and a code, and opens the address in your

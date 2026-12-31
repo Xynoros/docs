@@ -15,57 +15,12 @@ by the host-installed [`xynoros` launcher](https://github.com/xynoros/cli)
 each one the configuration it writes from them — KB repos build no images of
 their own (see [Container Images](operator/administration/IMAGES.md)).
 
-On this page: the [demo knowledge bases](#demo-kbs), which arrive with content, and
-[how to run one](#running-one); the [community](#community) ones;
-[starting from scratch](#starting-from-scratch); and running any of them
+[Xynoplex](https://github.com/xynoplex) will host public knowledge bases.
+
+You can clone a [community knowledge base](#community) or
+[start from scratch](#starting-from-scratch). Run your KB
+[on your computer](operator/LOCAL-XYNOLOG.md) or
 [in a GitHub Codespace](#in-a-github-codespace).
-
-## Demo KBs
-
-Each ships a small corpus and a layered set of skills (ingest → mark →
-canonicalize → wire-edges → compose-aggregates) that demonstrate the SDK in a
-particular domain. The value is the *skills*, not the data — the skills are
-corpus-generic and work on any corpus dropped into the same directory layout.
-
-| Knowledge Base | Domain | Clone |
-|---|---|---|
-| **[semiont-gutenberg-kb](https://github.com/xynoplex/semiont-gutenberg-kb)** | Public-domain literature from Project Gutenberg | `git clone https://github.com/xynoplex/semiont-gutenberg-kb.git` |
-| **[semiont-arxiv-kb](https://github.com/xynoplex/semiont-arxiv-kb)** | Research papers from arXiv | `git clone https://github.com/xynoplex/semiont-arxiv-kb.git` |
-| **[semiont-legal-kb](https://github.com/xynoplex/semiont-legal-kb)** | Synthetic legal documents — contracts, attorney correspondence, internal memos | `git clone https://github.com/xynoplex/semiont-legal-kb.git` |
-| **[semiont-caselaw-kb](https://github.com/xynoplex/semiont-caselaw-kb)** | U.S. case law — Supreme Court opinions and state appellate cases | `git clone https://github.com/xynoplex/semiont-caselaw-kb.git` |
-| **[semiont-clinical-evidence-kb](https://github.com/xynoplex/semiont-clinical-evidence-kb)** | Synthetic clinical evidence — trials, observational studies, treatment guidelines, drug-safety reports | `git clone https://github.com/xynoplex/semiont-clinical-evidence-kb.git` |
-| **[semiont-newsroom-kb](https://github.com/xynoplex/semiont-newsroom-kb)** | Synthetic investigative-journalism documents — interview transcripts, FOIA responses, public statements | `git clone https://github.com/xynoplex/semiont-newsroom-kb.git` |
-| **[semiont-household-kb](https://github.com/xynoplex/semiont-household-kb)** | Synthetic home-property records — service receipts, contractor emails, manuals, mortgage / insurance, HOA notices | `git clone https://github.com/xynoplex/semiont-household-kb.git` |
-
-### Running one
-
-Install the launcher first: steps 0 to 2 of the [Quick Start](QUICK-START.md),
-which also say where an Anthropic key goes. Then clone a knowledge base and start it.
-One command starts the whole stack:
-
-```bash
-brew install xynoros/xynoros/xynoros   # once
-git clone https://github.com/xynoplex/semiont-gutenberg-kb.git
-cd semiont-gutenberg-kb
-xynoros start
-xynoros useradd --email admin@example.com   # prompts for the password
-```
-
-A demo knowledge base arrives with its identity and its stack's documents already
-set, so there is no `xynoros init` to run, and with content, so there is nothing to
-ingest before you read and annotate. A plain `xynoros start` runs its local Ollama
-Inference document, which needs no key. `xynoros start --config anthropic` runs on
-your Anthropic key instead.
-
-A new stack has no users, which is what `useradd` is for. Then sign in with
-`xynoros login`: steps 5 and 6 of the Quick Start.
-[Working in a knowledge base](analyst/README.md) says what to work in.
-
-`xynoros logs` follows the stack, `xynoros status` health-checks it, and
-`xynoros stop` tears it down.
-
-See [Running knowledge bases on your computer](operator/LOCAL-XYNOLOG.md) for the full local guide:
-choosing a config, the ports, and where things are kept.
 
 ## Community
 
