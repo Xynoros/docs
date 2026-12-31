@@ -68,11 +68,11 @@ never reaches the registry. Each passes a licence policy as well.
 
 ### What `xynoros start` checks
 
-Before it tears down or runs anything, `xynoros start` verifies each of Xynolog's images that it is about to run: the services' images the knowledge base's documents name, and the workers'.
+Before it tears down or runs anything, `xynoros start` verifies each Xynoros service image that it is about to run: the services' images the knowledge base's documents name, and the workers'.
 
 - It reads the image's digest from its registry, and the build provenance attested of that digest. GHCR keeps an image's attestations under the tag `sha256-<digest>`.
 - It checks the attestation's signature against Sigstore's public trusted root, which it reads through TUF and keeps under the launcher's data directory until the root's metadata expires.
-- The signer must be GitHub Actions running `publish-service-images.yml` of `xynolog/images` at a release tag (`refs/tags/v…`). An image built from a branch, by another workflow or from another repository is refused.
+- The signer must be GitHub Actions running `publish-service-images.yml` of `xynoros/images` at a release tag (`refs/tags/v…`). An image built from a branch, by another workflow or from another repository is refused.
 
 A verified image is pulled and run by its digest, `name:tag@sha256:<digest>`, so a tag moved afterwards changes nothing that runs. An image that does not verify does not run, and the start stops before it touches the stack that is running.
 
@@ -84,7 +84,7 @@ Requires the [GitHub CLI](https://cli.github.com/). No keys to
 manage — verification uses Sigstore's transparency log.
 
 The signer is the one `xynoros start` requires: the publish workflow of
-`xynolog/images`, at the release's tag.
+`xynoros/images`, at the release's tag.
 
 ```bash
 # <image> is any of the seven: xynolog-gateway, xynolog-archivist,
@@ -92,8 +92,8 @@ The signer is the one `xynoros start` requires: the publish workflow of
 # xynolog-dispatcher
 gh attestation verify \
   oci://ghcr.io/xynolog/<image>:VERSION \
-  --repo xynolog/images \
-  --cert-identity https://github.com/xynolog/images/.github/workflows/publish-service-images.yml@refs/tags/vVERSION
+  --repo xynoros/images \
+  --cert-identity https://github.com/xynoros/images/.github/workflows/publish-service-images.yml@refs/tags/vVERSION
 ```
 
 `--cert-identity` holds the signer to one workflow at one tag. `--owner`
@@ -105,7 +105,7 @@ A successful verification confirms:
 
 1. The image digest you pulled matches the digest the workflow
    built and pushed.
-2. The image was built from `xynolog/images` by its publish
+2. The image was built from `xynoros/images` by its publish
    workflow, run at the tag `vVERSION`, from the commit and with the
    inputs recorded in the attestation.
 3. The signing certificate was issued by Sigstore's Fulcio CA to
@@ -124,8 +124,8 @@ predicate type, and print the SPDX document it carries:
 ```bash
 gh attestation verify \
   oci://ghcr.io/xynolog/<image>:VERSION \
-  --repo xynolog/images \
-  --cert-identity https://github.com/xynolog/images/.github/workflows/publish-service-images.yml@refs/tags/vVERSION \
+  --repo xynoros/images \
+  --cert-identity https://github.com/xynoros/images/.github/workflows/publish-service-images.yml@refs/tags/vVERSION \
   --predicate-type https://spdx.dev/Document \
   --format json --jq '.[0].verificationResult.statement.predicate'
 ```
