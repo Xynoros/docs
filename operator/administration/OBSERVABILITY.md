@@ -1,5 +1,7 @@
 # Observability
 
+[Operator guide](../README.md) · [All guides](../../README.md)
+
 A stack can be observed three ways, each switched on separately:
 
 1. **Traces.** Every service can export OpenTelemetry spans, and so can a program built on an SDK. A service exports nothing until it is given an OTLP endpoint; the launcher gives every service one.
@@ -135,7 +137,7 @@ With neither, nothing is recorded.
 
 ## Recommended targets
 
-Xynolog stores no telemetry; you choose where it goes. The launcher chooses for a stack it runs: an OpenTelemetry Collector takes in everything, Jaeger stores the traces and Prometheus the metrics.
+Xynoros stores no telemetry; you choose where it goes. The launcher chooses for a stack it runs: an OpenTelemetry Collector takes in everything, Jaeger stores the traces and Prometheus the metrics.
 
 | Deployment              | Recommended target                                                                              |
 |-------------------------|-------------------------------------------------------------------------------------------------|
@@ -144,7 +146,7 @@ Xynolog stores no telemetry; you choose where it goes. The launcher chooses for 
 | Self-hosted             | Jaeger (Cassandra/ES-backed) or Grafana Tempo (S3-backed, pairs with Loki).                      |
 | A cloud's own tracing   | Through that cloud's OpenTelemetry Collector distribution, which translates OTLP to its format.  |
 | SaaS APM                | Honeycomb / Datadog / New Relic / Lightstep all accept OTLP — set endpoint + auth header.        |
-| Several backends, or scrubbing | Run the standard `otelcol` between Xynolog and the backends.                              |
+| Several backends, or scrubbing | Run the standard `otelcol` between Xynoros and the backends.                              |
 
 ## With the launcher
 
@@ -187,12 +189,12 @@ curl -s 'http://localhost:16686/api/traces?service=xynolog-gateway&limit=200&loo
 curl -s 'http://localhost:9090/api/v1/label/__name__/values' | jq -r '.data[]' | head
 ```
 
-If Jaeger only knows about itself (`jaeger-all-in-one`), no Xynolog
+If Jaeger only knows about itself (`jaeger-all-in-one`), no Xynoros
 process has exported spans. Most likely causes:
 
 1. `OTEL_EXPORTER_OTLP_ENDPOINT` is set but unreachable — verify with
    `container run --rm busybox wget -qO- http://...:4318`, from a
-   container of its own, as Xynolog's images have no `wget`. Any answer,
+   container of its own, as Xynoros service images have no `wget`. Any answer,
    an HTTP error included, means it is reachable.
 2. `OTEL_SDK_DISABLED=true` is set on the process, or neither
    `OTEL_EXPORTER_OTLP_ENDPOINT` nor `OTEL_CONSOLE_EXPORTER=true` is: check

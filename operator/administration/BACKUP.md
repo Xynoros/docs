@@ -1,6 +1,8 @@
 # Backup and Restore
 
-Back up a Xynolog knowledge base and restore it with the `xynoros` launcher. Backups are
+[Operator guide](../README.md) · [All guides](../../README.md)
+
+Back up a Xynos Logos knowledge base and restore it with the `xynoros` launcher. Backups are
 lossless — the complete event history and all content — and neither direction needs a running
 stack, because both are file operations.
 
@@ -25,8 +27,10 @@ A restore is `tar -xzf` plus registering the root. Any tool that reads tar can r
 
 ## Backing up
 
+**Before you share an export**, [inspect the full working directory](../DELIVERY.md#choose-a-delivery-method). It can include untracked files and files Git ignores. Store the archive outside the project so a later export won’t include it.
+
 ```bash
-xynoros export
+xynoros export --output ../kb.tar.gz
 ```
 
 Writes the knowledge base's record: the content files, the messages of its conversations, the
@@ -54,17 +58,19 @@ depended on it, it would be a format contract by the back door.
 
 ## Restoring
 
+Run this from the directory containing the archive. Choose an empty or new destination.
+
 ```bash
-xynoros import <archive.tar.gz>
+xynoros import kb.tar.gz --root restored-kb
 ```
 
 Untars the archive, checks the result is a KB, and registers the root. It replays nothing, so
 there is no import mode, no vocabulary gate to escape, and no progress phases — the restored files
 *are* the knowledge base.
 
-Guards, all of which refuse rather than repair:
+The launcher checks the destination and archive before you start the restored stack.
 
-- **A non-empty root is refused.** Two event logs interleaved in one directory is the only
+- **By default, the launcher refuses a non-empty root.** Two event logs interleaved in one directory is the only
   irreversible mistake available here.
 - **An archive without that folder is named as not-a-KB**, rather than failing confusingly at the
   next start.
@@ -78,7 +84,7 @@ Guards, all of which refuse rather than repair:
   accounts. See [Database](DATABASE.md).
 - **Jobs that were waiting.** The job queue is the broker's. A restored knowledge base starts with an
   empty queue.
-- **Secrets.** The launcher generates new ones for a restored knowledge base on its first start.
+- **Launcher-managed secrets.** The launcher can generate fresh secrets on first start. Any credentials you placed in the project directory yourself can still travel with its files.
 
 ## Where export runs
 

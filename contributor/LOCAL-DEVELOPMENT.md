@@ -1,5 +1,7 @@
 # Local development
 
+[Developer and contributor guide](README.md) · [All guides](../README.md)
+
 To try a change in a running stack, build the images from a checkout of [xynoros/images](https://github.com/xynoros/images) and the launcher from a checkout of [xynoros/cli](https://github.com/xynoros/cli), and run a knowledge base on them. What you test is what ships.
 
 ## What you need
@@ -33,7 +35,7 @@ perl -pi -e 's#(xynolog-worker):\S+#$1:local#' "$(/path/to/cli/dist/xynoros sett
 
 Two things make the stack use your build:
 
-- **The `:local` images, named.** [The documents of a knowledge base's stack](../operator/PROJECT-LAYOUT.md#the-stacks-documents) name the image each service runs, and the launcher pulls none tagged `:local`. Write `ghcr.io/xynoros/xynolog-<service>:local` for each `image` of a Xynolog service there, and the workers', which are shared, as the image in their own document, the file `xynoros settings worker --path` prints; `:latest` there returns it to the published one. A document still naming `:latest` runs the published image, and your change is not in it.
+- **The `:local` images, named.** [The documents of a knowledge base's stack](../operator/PROJECT-LAYOUT.md#the-stacks-documents) name the image each service runs, and the launcher pulls none tagged `:local`. Write `ghcr.io/xynoros/xynolog-<service>:local` for each `image` of a Xynoros service there, and the workers', which are shared, as the image in their own document, the file `xynoros settings worker --path` prints; `:latest` there returns it to the published one. A document still naming `:latest` runs the published image, and your change is not in it.
 - **The launcher you just built**, not one installed with Homebrew. A launcher from an earlier release may not match images built from your tree.
 
 `make help` in each checkout lists its targets, and images' [LOCAL-BUILD.md](https://github.com/xynoros/images/blob/main/LOCAL-BUILD.md) covers the image builds, one image at a time among them.

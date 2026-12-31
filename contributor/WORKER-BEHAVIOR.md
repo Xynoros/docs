@@ -1,8 +1,10 @@
 # Worker behavior
 
+[Developer and contributor guide](README.md) · [All guides](../README.md)
+
 A Worker does the jobs a knowledge base's people ask for, and it can be made to do each of them in any way a developer wants: with another prompt, another model, a program of its own, or no model at all. This page is how the Worker takes a job, where what it does with one is written, what the dispatcher has to know of it, and how to try a change.
 
-What a job is isn't ours to change. The protocol's eight verbs are fixed, and the kinds of job there are, and what each is asked with, are Protocol's: see Xynolog's [Kinds of job](https://github.com/xynolog/docs/blob/main/contributor/KINDS-OF-JOB.md).
+The Xynos Logos protocol defines the eight verbs, the supported jobs and the parameters each accepts. See [Kinds of job](https://github.com/xynolog/docs/blob/main/contributor/KINDS-OF-JOB.md).
 
 ## What needs a change in Protocol, and what doesn't
 

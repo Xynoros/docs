@@ -1,5 +1,7 @@
 # Secrets
 
+[Operator guide](../README.md) · [All guides](../../README.md)
+
 Two kinds of secret reach a running stack, and the launcher treats them in opposite ways:
 
 - **Values the launcher keeps.** It generates them once and keeps them, because each one must
@@ -232,4 +234,4 @@ holding them.
 
 - [Configuration Guide](../administration/CONFIGURATION.md) — Full configuration reference
 - [Authentication](../administration/AUTHENTICATION.md) — what each credential is for
-- [Deploying Xynolog](../administration/DEPLOYMENT.md#what-your-platform-provides) — delivering secrets on your own platform
+- [Deploying Xynoros](../administration/DEPLOYMENT.md#what-your-platform-provides) — delivering secrets on your own platform

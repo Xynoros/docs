@@ -1,5 +1,7 @@
 # Knowledge System
 
+[Architecture guide](README.md) · [All guides](../README.md)
+
 The **Knowledge System** binds the Knowledge Base to its seven reactive actors. Nothing outside the Knowledge System reads or writes the Knowledge Base directly. Operationally, a knowledge base is everything behind a gateway — the actors and stores on this page; clients see only the bus.
 
 The knowledge base itself is inert — no goals, no decisions, never initiating an event; it is the durable record of what intelligent actors decide. Seven reactive sub-actors serve it, in two categories:

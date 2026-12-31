@@ -1,10 +1,14 @@
 # Security
 
-What Xynolog enforces, what it leaves to the issuer and to your platform, and what it does not do. To report a vulnerability, see [Reporting security issues](#reporting-security-issues).
+[Operator guide](../README.md) · [All guides](../../README.md)
 
-## What Xynolog enforces
+What Xynoros enforces, what it leaves to the issuer and to your platform, and what it does not do. To report a vulnerability, see [Reporting security issues](#reporting-security-issues).
 
-**Every request is authenticated.** Authentication is bearer-only: an `Authorization: Bearer` token on every request, and no session cookies. Xynolog is a resource server, not an authorization server. It runs no sign-in flow and holds no password. People and services obtain tokens from the knowledge base's trusted issuer, and the gateway verifies each one against that issuer's published keys. Four operations are public: `GET /`, `GET /api/health`, `GET /api/openapi.json` and `GET /.well-known/oauth-protected-resource`. [Authentication](AUTHENTICATION.md) has the whole model.
+<a id="what-xynolog-enforces"></a>
+
+## What Xynoros enforces
+
+**Protected requests require authentication.** Authentication is bearer-only: an `Authorization: Bearer` token on every request, and no session cookies. Xynoros is a resource server, not an authorization server. It runs no sign-in flow and holds no password. People and services obtain tokens from the knowledge base's trusted issuer, and the gateway verifies each one against that issuer's published keys. Four operations are public: `GET /`, `GET /api/health`, `GET /api/openapi.json` and `GET /.well-known/oauth-protected-resource`. [Authentication](AUTHENTICATION.md) has the whole model.
 
 **There is one authorization decision: authenticated, or 401.** No gateway route reads a human role, and every authenticated caller can read and write all content in the knowledge base. One role exists, and it is no person's: `xynolog-service` marks the account of one of the knowledge base's own services, and admits it to the archivist. The gateway reads it in one place, where a message is sent on the bus: one that only a service may send is refused to anybody else with 403. A worker's account carries no role. Whoever can sign in may take a job, unless it was asked of somebody by name, and only the job's holder can write for it or end it. See [RBAC.md](https://github.com/xynolog/protocol/blob/main/contract/RBAC.md).
 
@@ -27,7 +31,7 @@ Who may sign in is decided at the issuer, and nowhere else. The gateway admits e
 - **Admission**: who may register, and from which domains.
 - **Multi-factor authentication**, and federation with another provider.
 - **Token lifetime**, which is also the revocation window. Disabling an account stops new tokens at once; a token already issued works until it expires.
-- **The accounts themselves.** Xynolog keeps no user table.
+- **The accounts themselves.** Xynoros keeps no user table.
 
 ## What is your platform's
 
@@ -40,7 +44,7 @@ Who may sign in is decided at the issuer, and nowhere else. The gateway admits e
 
 ## Where data is, and what is recorded
 
-- **Content and the event log are plain files** in the knowledge base's working tree. Xynolog does not encrypt them; encryption at rest is the storage's.
+- **Content and the event log are plain files** in the knowledge base's working tree. Xynoros does not encrypt them; encryption at rest is the storage's.
 - **Every event carries the DID of whoever caused it**, so the event log is the audit trail.
 - **A person's name is recorded** once per name they have had, so a reader can resolve a DID to a person from the log alone. **Their email is never recorded.**
 - **The graph, the vectors and the views** are derived from those files and hold nothing that is not in them.
@@ -63,7 +67,9 @@ Every published image is scanned for `HIGH` and `CRITICAL` vulnerabilities befor
 
 Structured logs carry `trace_id` and `span_id`, so a failing request's log line leads to its trace: see [Observability](OBSERVABILITY.md).
 
-## What Xynolog does not do
+<a id="what-xynolog-does-not-do"></a>
+
+## What Xynoros does not do
 
 - **Access control within a knowledge base.** There is no per-resource, per-annotation or per-user permission. Whoever can sign in can read and write everything in it. Separate what must be kept separate into different knowledge bases, and control at the issuer who is issued a token for each.
 - **Encryption at rest.**
@@ -77,4 +83,4 @@ Do not open a public issue. Report privately through GitHub Security Advisories 
 
 ## Your responsibilities
 
-Xynolog is open-source software, provided as is. Whoever deploys it is responsible for the controls their use needs, for compliance with the regulations that apply to them, and for assessing and maintaining their own deployment.
+Xynoros is open-source software, provided as is. Whoever deploys it is responsible for the controls their use needs, for compliance with the regulations that apply to them, and for assessing and maintaining their own deployment.

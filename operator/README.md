@@ -1,68 +1,51 @@
-# Operating Xynolog
+<a id="operating-xynolog"></a>
 
-An operator runs a Xynolog stack: brings it up, configures it, keeps it secure, watches it, and fixes it when something is wrong. The stack may be on your own laptop, for your own work, or on infrastructure a whole team depends on.
+# Operator guide
 
-**How a stack works inside is [Architecture](../architecture/README.md):** its actors, the event bus between them, and the stores they keep.
+[All guides](../README.md) · [Architecture](../architecture/README.md) · [Troubleshooting](administration/TROUBLESHOOTING.md)
 
-For working in a knowledge base, see **[../analyst/](../analyst/)**. For building on the SDK, see **[Xynolog's builder docs](https://github.com/xynolog/docs/blob/main/builder/README.md)**. For changing the launcher or the service images, **[../contributor/](../contributor/)**.
+Run a knowledge base for yourself or for a team. The Xynoros launcher handles local machines and GitHub Codespaces. On your own platform, you deploy the same service images and manage their dependencies.
+
+<a id="what-is-running"></a>
 
 ## What a stack is
 
-One stack serves one knowledge base. It is:
-
-- **Seven Xynolog images**: the gateway, the dispatcher, the archivist, the librarian, the worker, the smelter and the weaver.
-- **The infrastructure they talk to**: an identity provider, a message broker, a graph database, a vector store, and models for inference and embedding.
-- **The knowledge base itself**: a git working tree holding the content and the event log. That is the system of record. Everything else is rebuilt from it.
-
-[The service catalog](services/OVERVIEW.md) lists every piece, and [Container Topology](CONTAINER-TOPOLOGY.md) draws how they connect.
+A stack serves one knowledge base. It combines seven services, the storage and identity systems they use, and the Git working tree that holds the record. Some components, such as Workers, can serve several knowledge bases on the same machine.
 
 ## Three ways to run one
 
-**Start with the launcher.** `xynoros` is one binary that brings up a whole stack on your machine with one command. It is the path the [Quick Start](../QUICK-START.md) takes, and an analyst can run their own knowledge base this way. See [Running knowledge bases on your computer](LOCAL-XYNOLOG.md).
-
-**Put the stack on a hosted machine.** The same launcher places a stack in a GitHub Codespace and forwards it to your machine: `xynoros start --runtime codespace`. The stack runs next to the knowledge base's repository, and people reach it from wherever they are. That is the shape of a real deployment at its smallest. See [Running in a GitHub Codespace](administration/DEPLOYMENT.md#on-a-hosted-machine).
-
-**Deploy it on your own platform.** A stack runs on any host that runs containers: it is a handful of images with a stated contract. Running them on Kubernetes, OpenShift, AWS, Azure, Google Cloud or machines on your own premises is yours to build, with whatever you already deploy with. See [Deploying Xynolog](administration/DEPLOYMENT.md).
-
-Inference, the graph, the vector store, identity and messaging each sit behind a driver interface. If the technology a stack uses by default is not a good fit for you, a stack is designed to be adapted there: see [Adapting a stack](administration/DEPLOYMENT.md#adapting-a-stack). A stack can also run with nothing outside your control, local models included, which is what on-premises and sovereign AI deployments need.
+| Where | First step | Check before you proceed |
+| --- | --- | --- |
+| Your machine | [Try one paper](../QUICK-START.md) or [start an existing collection](LOCAL-XYNOLOG.md#start-a-stack). | Check the [supported runtimes](platforms/README.md), [Windows setup](platforms/WINDOWS.md) and [local ports](LOCAL-XYNOLOG.md#ports). |
+| GitHub Codespace | [Create or resume a Codespace](administration/DEPLOYMENT.md#on-a-hosted-machine). | Check the repository’s configuration, the required secrets and the retention period. |
+| On premises or in the cloud | [Plan a deployment](administration/DEPLOYMENT.md#your-own-platform). | Supply storage, networking, identity and supervision. Use the [container topology](CONTAINER-TOPOLOGY.md) and [service catalog](services/OVERVIEW.md) to write your manifests. |
 
 ## Running a stack
 
-| Doc | What it covers |
-|---|---|
-| [LOCAL-XYNOLOG.md](LOCAL-XYNOLOG.md) | Running a stack with the launcher: an existing knowledge base or a new one, choosing a config, the ports, and where the launcher keeps things |
-| [platforms/](platforms/README.md) | The systems and container runtimes the launcher runs on, with [Windows](platforms/WINDOWS.md) in detail |
-| [PROJECT-LAYOUT.md](PROJECT-LAYOUT.md) | What is in a knowledge base's directory, and what to commit |
-| [administration/DEPLOYMENT.md](administration/DEPLOYMENT.md) | The three ways to run a stack; what your own platform must provide; adapting a stack |
+For a local project, run these commands from its root directory.
 
-## What is running
+```sh
+xynoros start
+xynoros status
+```
 
-| Doc | What it covers |
-|---|---|
-| [services/OVERVIEW.md](services/OVERVIEW.md) | The service catalog: every image and every infrastructure role, with ports, configuration, mounts, dependencies and health checks |
-| [CONTAINER-TOPOLOGY.md](CONTAINER-TOPOLOGY.md) | How the containers connect: who talks to whom, and what attaches to what |
-| [administration/IMAGES.md](administration/IMAGES.md) | The published images, their tags, and verifying one before you run it |
+Check [service health](services/OVERVIEW.md#health), then [sign in and browse](../analyst/README.md#sign-in). A healthy Gateway alone doesn’t tell you whether the identity provider and Archivist can serve a reader. A new stack needs a [first account](../QUICK-START.md#5-create-a-user).
 
 ## Configuring and securing
 
-| Doc | What it covers |
-|---|---|
-| [administration/CONFIGURATION.md](administration/CONFIGURATION.md) | The knowledge base's two config files, and choosing a driver for each role |
-| [services/SECRETS.md](services/SECRETS.md) | The secrets the launcher keeps, the ones you own, and how each reaches a service |
-| [administration/AUTHENTICATION.md](administration/AUTHENTICATION.md) | The trusted issuer, tokens and their lifetimes, revocation, and what an issuer of your own must provide |
-| [administration/SECURITY.md](administration/SECURITY.md) | What Xynolog enforces, what it leaves to the issuer and the platform, and what it does not do |
+1. **Decide who can work together.** People who can sign in can read and write the collection. Review the [access model](administration/SECURITY.md) and [issuer requirements](administration/AUTHENTICATION.md#at-the-issuer) before inviting a team.
+2. **Decide where content goes.** Choose [inference](administration/CONFIGURATION.md#inference) and [embedding](administration/CONFIGURATION.md#embedding) providers separately. Check the [secrets guide](services/SECRETS.md) and [configuration documents](administration/CONFIGURATION.md) for each service.
+3. **Check what you run.** [Verify the container images](administration/IMAGES.md) and [connect existing infrastructure](administration/DEPLOYMENT.md#adapting-a-stack) where appropriate.
 
 ## Keeping it running
 
-| Doc | What it covers |
-|---|---|
-| [administration/OBSERVABILITY.md](administration/OBSERVABILITY.md) | Traces, metrics and logs |
-| [administration/TROUBLESHOOTING.md](administration/TROUBLESHOOTING.md) | Diagnosing a stack, failure by failure |
-| [administration/MAINTENANCE.md](administration/MAINTENANCE.md) | Upgrades, protecting the event log, rotating secrets, disk |
-| [administration/BACKUP.md](administration/BACKUP.md) | Exporting a knowledge base and restoring it |
-| [administration/DATABASE.md](administration/DATABASE.md) | The PostgreSQL in a stack, which is the identity provider's |
-| [administration/SCALING.md](administration/SCALING.md) | Which services replicate, which do not, and the signals to watch |
+| Situation | What to do |
+| --- | --- |
+| A service fails or a request stalls | [Start with status and logs](administration/TROUBLESHOOTING.md#first-three-commands). Use [metrics and traces](administration/OBSERVABILITY.md) to follow a request. |
+| You need a recovery plan | [Identify the files to keep](PROJECT-LAYOUT.md), [test a restore](administration/BACKUP.md) and plan separately for [identity data](administration/DATABASE.md). |
+| A customer needs a copy | [Prepare and test a collection for delivery](DELIVERY.md). |
+| You need to upgrade or increase capacity | Check [maintenance procedures](administration/MAINTENANCE.md) and [which services can replicate](administration/SCALING.md). |
 
-## The launcher's own manual
+<a id="the-launchers-own-manual"></a>
 
-[cli's README](https://github.com/xynoros/cli/blob/main/README.md) documents every verb and flag of `xynoros`, how it places a stack in a codespace, and [where it keeps its files](https://github.com/xynoros/cli/blob/main/README.md#where-the-launcher-keeps-its-files). These pages say what to do with it; that one says what it does.
+For individual commands see the [launcher manual](https://github.com/xynoros/cli/blob/main/README.md). To have an agent run a local stack, see the [local operator skill](../skills/xynoros-local/SKILL.md).

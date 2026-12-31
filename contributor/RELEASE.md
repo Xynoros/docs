@@ -1,5 +1,7 @@
 # Releasing
 
+[Developer and contributor guide](README.md) · [All guides](../README.md)
+
 Each repository releases on its own, by its own workflow:
 
 | Repository | What it publishes | Published by |

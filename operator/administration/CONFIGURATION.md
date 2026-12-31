@@ -1,5 +1,7 @@
 # Configuration
 
+[Operator guide](../README.md) · [All guides](../../README.md)
+
 A knowledge base carries what it needs to run in its own repository, as YAML committed in [a folder of its own](../PROJECT-LAYOUT.md):
 
 | File | What it holds | Schema |
@@ -89,9 +91,9 @@ The issuer is chosen the same way, one level up: the KnowledgeBase names the iss
 
 ### Images
 
-Every container the launcher runs from a document runs the `image` that document names, as a registry names it. `xynoros init` writes `ghcr.io/xynoros/xynolog-<service>:<release>` for each of Xynolog's services, the images release the launcher itself was released with, and for each daemon a release pinned by its digest, `name:tag@sha256:<digest>`: the tag says which release, and the digest names its exact bytes, which a tag moved later cannot change. A document is written once, and a newer launcher leaves it as it is: to run another release, name it in the document ([Upgrading a stack](MAINTENANCE.md#upgrading-a-stack)). Every start pulls the images of Xynolog's services, so a moving tag such as `latest`, where you write one, brings the newest.
+Every container the launcher runs from a document runs the `image` that document names, as a registry names it. `xynoros init` writes `ghcr.io/xynoros/xynolog-<service>:<release>` for each Xynoros service, the images release the launcher itself was released with, and for each daemon a release pinned by its digest, `name:tag@sha256:<digest>`: the tag says which release, and the digest names its exact bytes, which a tag moved later cannot change. A document is written once, and a newer launcher leaves it as it is: to run another release, name it in the document ([Upgrading a stack](MAINTENANCE.md#upgrading-a-stack)). Every start pulls the Xynoros service images, so a moving tag such as `latest`, where you write one, brings the newest.
 
-An image of Xynolog's runs only when a release built it: `xynoros start` verifies its build provenance first, and runs it by its digest ([What `xynoros start` checks](IMAGES.md#what-xynoros-start-checks)).
+For a published service image, `xynoros start` verifies the release provenance and runs the image by its digest ([What `xynoros start` checks](IMAGES.md#what-xynoros-start-checks)).
 
 An image tagged `:local` is never pulled: it is one the images repository's [`make build`](https://github.com/xynoros/images/blob/main/LOCAL-BUILD.md) built on this machine, and a knowledge base runs it by naming it ([Local Development](../../contributor/LOCAL-DEVELOPMENT.md)). No release built it, so it runs unverified, and every start says so.
 
@@ -99,7 +101,7 @@ The workers' image is named by their own document ([The workers' document](#the-
 
 ### Memory
 
-Each container a document describes is given the memory ceiling its `resources.limits.memory` states, a whole number of gigabytes or megabytes (`2G`, `512M`). `xynoros init` writes 2G for each of Xynolog's services. Each worker's is the workers' document's; the ceilings of Ollama and the telemetry containers are the launcher's own, and `--dry-run` shows the ceiling each container is given.
+Each container a document describes is given the memory ceiling its `resources.limits.memory` states, a whole number of gigabytes or megabytes (`2G`, `512M`). `xynoros init` writes 2G for each Xynoros service. Each worker's is the workers' document's; the ceilings of Ollama and the telemetry containers are the launcher's own, and `--dry-run` shows the ceiling each container is given.
 
 The gateway sizes itself by its own: it takes half of its memory for what it holds queued to its streams, and the rest for connections. A worker does not. The one that reads PDFs, `local`, reads one scanned page at a time, whatever its ceiling, and does one job that reads a PDF at a time for each knowledge base.
 
@@ -230,7 +232,7 @@ The first command that needs it (a start of a knowledge base that names `shared`
 
 - **`spec.image`** and **`spec.resources.limits.memory`**: Keycloak's image and memory ceiling.
 - **`spec.port`**: where Keycloak is published, on this machine: the origin of every realm's `iss`. It is on no knowledge base's port block ([Ports](../LOCAL-XYNOLOG.md#ports)); `xynoros settings keycloak-port` writes it. A start refuses to move a Keycloak another running knowledge base signs in at: their gateways name it where it is.
-- **`spec.database`**: the PostgreSQL Keycloak keeps every realm in, in the database `spec.database.name` names. With `image`, `resources` and `port`, the launcher runs it, and keeps its data under `shared/postgres` in its data home, which `xynoros clean --shared --store identity-store` removes; with `external`, somebody else runs it, and the database must already exist there. The PostgreSQL is Keycloak's, and Xynolog stores nothing in it ([Database](DATABASE.md)).
+- **`spec.database`**: the PostgreSQL Keycloak keeps every realm in, in the database `spec.database.name` names. With `image`, `resources` and `port`, the launcher runs it, and keeps its data under `shared/postgres` in its data home, which `xynoros clean --shared --store identity-store` removes; with `external`, somebody else runs it, and the database must already exist there. The PostgreSQL is Keycloak's, and Xynoros stores nothing in it ([Database](DATABASE.md)).
 
 A start keeps a running Keycloak and PostgreSQL that run what the document says, and restarts each that does not. The last knowledge base's `xynoros stop` stops them, and so does `xynoros stop --group issuer`.
 
@@ -302,7 +304,7 @@ spec:
 
 The first command that needs it (a start, `xynoros worker add`, `xynoros settings worker`) writes it from the launcher's catalog, with no `spec.workers`, and says where. `xynoros settings worker` shows it, and `xynoros settings worker --path` prints its path alone. Edit it, and the next start that runs a worker runs what it says:
 
-- **`spec.worker.image`**: the image every worker runs, verified as any of Xynolog's are ([Images](#images)); a `:local` one runs what a checkout of images built on this machine.
+- **`spec.worker.image`**: the image every worker runs, verified like other Xynoros service images ([Images](#images)); a `:local` one runs what a checkout of images built on this machine.
 - **`spec.worker.resources.limits.memory`**: the memory ceiling of each worker, not of all together ([Memory](#memory)).
 - **`spec.logLevel`**: how much each logs.
 - **`spec.workers`**: the workers this machine provides, each with a `name`, the `providers` its engines are reached at, and its `jobs`. Both are written as an Inference document writes them ([Inference](#inference)), so a worker may do only some jobs, and each with a model of its own.
@@ -322,11 +324,11 @@ It resolves every provider key the engines of those workers name, at every knowl
 A knowledge base's documents describe the stack the launcher runs on one machine. An organization deploying the knowledge base on infrastructure of its own starts from a copy of them, and changes what it runs itself:
 
 1. **Copy the stack's documents.** The project file stays as it is: the knowledge base's identity does not change with where it runs.
-2. **Trust its own issuer.** In `knowledge-base.yaml`, replace `spec.issuer.shared` with `spec.issuer.external`, giving its `type` and `url`. Each Xynolog service then needs its own client at that issuer ([What the issuer must provide](AUTHENTICATION.md#at-the-issuer)).
+2. **Trust its own issuer.** In `knowledge-base.yaml`, replace `spec.issuer.shared` with `spec.issuer.external`, giving its `type` and `url`. Each Xynoros service then needs its own client at that issuer ([What the issuer must provide](AUTHENTICATION.md#at-the-issuer)).
 3. **Use its own stores.** In `index.yaml`, give the graph and the vector store `external` in place of `image` and `resources`. What `external` holds for each is in [`knowledge_index.ml`](https://github.com/xynolog/protocol/blob/main/definitions/schemas/stack/knowledge_index.ml); the broker is its own the same way, at `spec.messaging.external` in [`knowledge_base.ml`](https://github.com/xynolog/protocol/blob/main/definitions/schemas/components/schemas/knowledge_base.ml).
 4. **Keep the images the documents name, or name its own.**
 
-The launcher runs documents like these too, and starts only what is left for it to run. On a platform with no launcher, the services' JSON documents are what you deliver: see [Deploying Xynolog](DEPLOYMENT.md#what-your-platform-provides).
+The launcher runs documents like these too, and starts only what is left for it to run. On a platform with no launcher, the services' JSON documents are what you deliver: see [Deploying Xynoros](DEPLOYMENT.md#what-your-platform-provides).
 
 ## Secrets in a document
 

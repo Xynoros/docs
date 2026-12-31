@@ -1,6 +1,10 @@
-# Deploying Xynolog
+<a id="deploying-xynolog"></a>
 
-A deployment of Xynolog is a handful of Xynoros's container images, the infrastructure they talk to, and one knowledge base's working tree. This page covers the three ways to run one, and what running one on your own platform asks of you.
+# Deploying Xynoros
+
+[Operator guide](../README.md) · [All guides](../../README.md)
+
+A Xynoros deployment consists of seven service images, their supporting infrastructure and the working tree of one knowledge base. This page covers the three ways to run one, and what running one on your own platform asks of you.
 
 ## Three ways to run a stack
 
@@ -128,7 +132,7 @@ A request that no service handles fails at the 30-second bus timeout rather than
 
 ## Adapting a stack
 
-The technologies in a launcher-run stack are defaults. Inference, embedding, the graph, the vector store, identity, messaging and telemetry each sit behind a driver interface, and a knowledge base's documents name the driver for each. That gives two ways to fit Xynolog to infrastructure you already have or prefer.
+The technologies in a launcher-run stack are defaults. Inference, embedding, the graph, the vector store, identity, messaging and telemetry each sit behind a driver interface, and a knowledge base's documents name the driver for each. That gives two ways to fit Xynoros to infrastructure you already have or prefer.
 
 **Use a daemon you already run.** A document that states a daemon at `external`, in place of an `image` and `resources`, names one somebody else runs, and says where it is and, where it takes one, which variable holds its credential: for a graph, `spec.graph.external` in `index.yaml`, with its `uri` and its `password` as `{ fromEnv: MY_NEO4J_PASSWORD }`, at a Neo4j that holds the database the knowledge base's DID names; for a vector store, `spec.vectors.external`, with its `host`, its `port`, and the two tokens its operator signs, `smelterToken` and `librarianToken` ([Graph and vectors](CONFIGURATION.md#graph-and-vectors)). This works with the launcher too: it checks that the daemon answers and starts nothing for that role. A managed Neo4j, a shared Qdrant cluster, a model server on a GPU machine or your organization's NATS all fit this way. What each one's `external` holds is in its schema in [`protocol/definitions/schemas/stack/`](https://github.com/xynolog/protocol/blob/main/definitions/schemas/stack/README.md), and [A deployment of its own](CONFIGURATION.md#a-deployment-of-its-own) walks through it.
 
@@ -145,15 +149,15 @@ The technologies in a launcher-run stack are defaults. Inference, embedding, the
 | Job queue | The dispatcher's queue | NATS JetStream |
 | Telemetry | OTLP | Any collector or backend that accepts it |
 
-The launcher runs Neo4j, Qdrant, Keycloak and NATS, with Ollama or Anthropic for inference and Ollama for embeddings. It starts none of the other drivers; those are for a stack you deploy. If a default is not a good fit for your environment, Xynolog is designed to be adapted at these seams, without deep changes to the services on either side of them.
+The launcher runs Neo4j, Qdrant, Keycloak and NATS, with Ollama or Anthropic for inference and Ollama for embeddings. It starts none of the other drivers; those are for a stack you deploy. If a default is not a good fit for your environment, Xynoros is designed to be adapted at these seams, without deep changes to the services on either side of them.
 
 ## Keeping a deployment under your own control
 
 Nothing in a stack has to run on infrastructure you do not control, which is what on-premises and sovereign AI deployments need:
 
-- **The record is files.** A knowledge base is a git working tree: content at its own paths and an event log of JSON lines. It lives on storage you choose, and it is [readable without Xynolog](https://github.com/xynolog/docs/blob/main/FILES-YOU-OWN.md#reading-it-with-no-xynos-logos-running).
+- **The record is files.** A knowledge base is a git working tree: content at its own paths and an event log of JSON lines. It lives on storage you choose, and it is [readable without Xynoros](https://github.com/xynolog/docs/blob/main/FILES-YOU-OWN.md#reading-it-with-no-xynos-logos-running).
 - **Models can be local.** With Ollama serving inference and embeddings, no document, annotation or prompt is sent to a model API outside the stack. A remote API such as Anthropic's is a choice an Inference document makes, per actor and per job.
-- **Identity is yours.** People and services sign in at the issuer you name, and Xynolog keeps no accounts of its own.
+- **Identity is yours.** People and services sign in at the issuer you name, and Xynoros keeps no accounts of its own.
 - **Telemetry goes where you send it**, or nowhere.
 - **The images are verifiable.** Each carries a signed build provenance and a bill of materials, so you can check one before mirroring it into your own registry ([Container Images](IMAGES.md#supply-chain-verification)).
 

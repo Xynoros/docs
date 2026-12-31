@@ -1,5 +1,7 @@
 # Retry and Deadlines
 
+[Architecture guide](README.md) · [All guides](../README.md)
+
 Every peer in a knowledge base reaches another over the network at boot, and every one of
 those connects can find its dependency not yet listening. Two mechanisms answer that, and the
 rule for choosing between them is which end knows what:

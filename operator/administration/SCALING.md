@@ -1,7 +1,9 @@
 # Scaling
 
-What scales in a Xynolog stack, what deliberately does not, and which signals tell you it is
-time. Xynolog ships container images and selects behavior from config
+[Operator guide](../README.md) · [All guides](../../README.md)
+
+What scales in a Xynoros stack, what deliberately does not, and which signals tell you it is
+time. Xynoros ships container images and selects behavior from config
 ([DEPLOYMENT.md](DEPLOYMENT.md), [CONFIGURATION.md](CONFIGURATION.md)); scheduling those
 containers — and what that costs — is your platform's business, so this guide is written in
 replicas and drivers, not instance types.
@@ -32,8 +34,7 @@ the projections.
 
 ## Infrastructure
 
-- **PostgreSQL** — Keycloak's, holding the realm and nothing of Xynolog's; the gateway keeps no
-  rows and opens no connection. Scale it with the issuer, or hand it to a managed service.
+- **PostgreSQL** — Keycloak stores its realm here. The gateway has no tables and opens no connection. Scale it with the issuer, or hand it to a managed service.
 - **Neo4j and Qdrant** — the graph and vector indices. Derived state: sizeable, but
   rebuildable from the record. Managed equivalents work; durable volumes either way
   ([BACKUP.md](BACKUP.md)).
@@ -71,7 +72,7 @@ the projections.
 
 ## Cost
 
-Xynolog's images are ordinary containers; cost is determined by the platform that schedules
+Xynoros service images are ordinary containers; cost is determined by the platform that schedules
 them and the managed services you substitute. A laptop runs the whole stack; so does one VM
 with Docker; so does a scheduler with the replica table above. Price the platform, not
-Xynolog.
+Xynoros.

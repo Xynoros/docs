@@ -1,5 +1,7 @@
 # Connecting an AI application
 
+[Analyst guide](README.md) · [All guides](../README.md)
+
 An AI application that speaks the Model Context Protocol (MCP), such as Claude Code, Claude Desktop or any other MCP client, reaches the knowledge bases you have signed in to through `xynoros mcp`, the launcher's MCP server. It runs on your machine, talks to the application over stdio, and acts as you. No token goes into any configuration file.
 
 ## Set it up

@@ -1,16 +1,18 @@
 # Running knowledge bases on your computer
 
+[Operator guide](README.md) · [All guides](../README.md)
+
 The [`xynoros` launcher](https://github.com/xynoros/cli/blob/main/README.md) runs a stack on your own machine, for the knowledge base in the directory you run it from. If this is your first time, follow the [Quick Start](../QUICK-START.md): it goes from install to a first annotation. This page covers what the Quick Start leaves out.
 
-For a hosted machine, see [Running in a GitHub Codespace](administration/DEPLOYMENT.md#on-a-hosted-machine). To deploy it on your own platform, see [Deploying Xynolog](administration/DEPLOYMENT.md).
+For a hosted machine, see [Running in a GitHub Codespace](administration/DEPLOYMENT.md#on-a-hosted-machine). To deploy it on your own platform, see [Deploying Xynoros](administration/DEPLOYMENT.md).
 
 ## What you need
 
-- The launcher: `brew install xynoros/xynoros/xynoros` on macOS and Linux. On Windows, see [Xynolog on Windows](platforms/WINDOWS.md).
+- The launcher: `brew install xynoros/xynoros/xynoros` on macOS and Linux. On Windows, see [Xynoros on Windows](platforms/WINDOWS.md).
 - A container runtime: Apple `container`, Docker or Podman. The launcher uses the one it finds; `--runtime` names one, and `xynoros settings runtime` makes that choice stick.
 - `git`.
 
-The launcher is a single static binary. Nothing else is installed on your machine, and nothing is built: every Xynolog image is pulled from `ghcr.io/xynoros`, and a knowledge base's repository carries no Dockerfile and no scripts.
+The launcher pulls published service images from `ghcr.io/xynoros`. You can run an existing knowledge base without building any services.
 
 ## Start a stack
 
@@ -61,7 +63,7 @@ What the documents can say is in [Configuration](administration/CONFIGURATION.md
 
 ```bash
 xynoros status                      # each knowledge base by group, then what they share
-xynoros logs                        # follow the Xynolog services
+xynoros logs                        # follow the Xynoros services
 xynoros logs --service gateway      # follow one, infrastructure included
 xynoros start --service gateway     # restart one service
 xynoros start --group index         # restart a group, and first whatever it needs that is down

@@ -1,4 +1,8 @@
-# Xynolog on Windows
+<a id="xynolog-on-windows"></a>
+
+# Xynoros on Windows
+
+[Operator guide](../README.md) · [All guides](../../README.md)
 
 A knowledge-base stack on Windows is Linux containers under
 [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/), started by the
@@ -99,7 +103,7 @@ Each knowledge base's directory under `roots`, its kept secrets, `tokens.json` a
 directory carry an access list naming your account, the system and the administrators, and
 inherit nothing from the directory above them.
 
-`tokens.json` is the sign-in store every Xynolog SDK reads: a program built on the SDK and run by
+`tokens.json` is the sign-in store every Xynos Logos SDK reads: a program built on the SDK and run by
 the same Windows account uses the sign-in `xynoros login` made.
 
 ### What it needs on `PATH`

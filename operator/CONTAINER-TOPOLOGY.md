@@ -1,6 +1,8 @@
 # Container Topology
 
-How a Xynolog stack splits into containers, and how those containers communicate. Two diagrams of one stack: who talks to whom, and what attaches to what.
+[Operator guide](README.md) · [All guides](../README.md)
+
+How a Xynoros stack splits into containers, and how those containers communicate. Two diagrams of one stack: who talks to whom, and what attaches to what.
 
 For what each container needs (its port, configuration, mounts and health check), see [the service catalog](services/OVERVIEW.md). For what the actors inside the containers do, see [Knowledge System](../architecture/KNOWLEDGE-SYSTEM.md); for the applications people use, [Human UI](https://github.com/xynolog/docs/blob/main/architecture/HUMAN-UI.md).
 
@@ -17,7 +19,7 @@ A stack the launcher runs, on the documents `xynoros init` writes, is, in the gr
 
 The first two are the knowledge base's own, Qdrant aside, and its containers are named for it, `xynolog-<kb>-<product>`, where `<kb>` is its did:web domain made safe for a name. Qdrant and the last four are shared by every knowledge base here, named `xynolog-<name>`, and each worker `xynolog-worker-<name>` ([the launcher's names](services/OVERVIEW.md#the-launchers-names)).
 
-Xynolog's seven are published images that a stack pulls and configures at run time. Nothing about a knowledge base is built into them ([Container Images](administration/IMAGES.md)).
+Xynoros publishes one container image per service. The launcher pulls and configures these images at startup. Nothing about a knowledge base is built into them ([Container Images](administration/IMAGES.md)).
 
 ### Who talks to whom
 
@@ -230,7 +232,7 @@ Every service also mounts its own configuration document, read-only. Each infras
 
 ## One bus, one kind of participant
 
-The gateway exposes two endpoints that carry the work: `POST /bus/emit` and `POST /bus/subscribe`. Every other route is for sign-in metadata, tokens, content bytes or health. Every participant uses those two endpoints through an SDK, whether it is an application a person works in, a script, an agent, or one of Xynolog's own services. A new kind of participant joins the same way, with no change to the gateway.
+The gateway exposes two endpoints that carry the work: `POST /bus/emit` and `POST /bus/subscribe`. Every other route is for sign-in metadata, tokens, content bytes or health. Every participant uses those two endpoints through an SDK, whether it is an application a person works in, a script, an agent, or a Xynoros service. A new kind of participant joins the same way, with no change to the gateway.
 
 The wire protocol is [EVENT-BUS.md](https://github.com/xynolog/protocol/blob/main/contract/EVENT-BUS.md). The actors, and why people and agents are the same kind of participant, are in [the actor model](https://github.com/xynolog/docs/blob/main/architecture/ACTOR-MODEL.md).
 
@@ -250,6 +252,6 @@ Each image runs `tini` as its first process, which runs the one service, a Rust 
 ## Related
 
 - [The service catalog](services/OVERVIEW.md): each container's port, configuration, mounts and health check
-- [Deploying Xynolog](administration/DEPLOYMENT.md): the three ways to run a stack
+- [Deploying Xynoros](administration/DEPLOYMENT.md): the three ways to run a stack
 - [Container Images](administration/IMAGES.md): what is published, and verifying it
 - [Where a knowledge base lives on disk](../architecture/FILESYSTEM.md): the stores in the second diagram

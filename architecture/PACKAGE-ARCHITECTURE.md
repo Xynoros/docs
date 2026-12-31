@@ -1,6 +1,8 @@
 # Package Architecture
 
-What Xynoros is built from: the Rust crates of the services, in [images](https://github.com/xynoros/images), and the launcher's Go module, in [cli](https://github.com/xynoros/cli). Neither depends on the other. Both are built on Xynolog's SDK, whose packages are in Xynolog's [Package Architecture](https://github.com/xynolog/docs/blob/main/architecture/PACKAGE-ARCHITECTURE.md), and take the protocol's types from it.
+[Architecture guide](README.md) · [All guides](../README.md)
+
+What Xynoros is built from: the Rust crates of the services, in [images](https://github.com/xynoros/images), and the launcher's Go module, in [cli](https://github.com/xynoros/cli). Neither depends on the other. Both are built on the Xynos Logos SDK, whose packages are in the [Xynos Logos package guide](https://github.com/xynolog/docs/blob/main/architecture/PACKAGE-ARCHITECTURE.md), and take the protocol's types from it.
 
 ## The services' Rust crates
 

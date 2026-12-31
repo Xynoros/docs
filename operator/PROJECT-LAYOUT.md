@@ -1,8 +1,10 @@
 # What is in a knowledge base
 
-A knowledge base is a directory managed by both `git` and Xynolog. Your resource files live directly in its root, beside `.xyno/`, which holds the knowledge base's identity, the documents describing its stack, its event log, the messages of its conversations, and the texts read out of its PDFs. All of it is meant to be committed.
+[Operator guide](README.md) · [All guides](../README.md)
 
-This page is what an operator needs to recognize and commit. How Xynolog reads and writes these files, and where everything derived from them is kept, is in [where a knowledge base lives on disk](../architecture/FILESYSTEM.md).
+A knowledge base is a directory managed by both `git` and Xynoros. Your resource files live directly in its root, beside `.xyno/`, which holds the knowledge base's identity, the documents describing its stack, its event log, the messages of its conversations, and the texts read out of its PDFs. All of it is meant to be committed.
+
+This page is what an operator needs to recognize and commit. How Xynoros reads and writes these files, and where everything derived from them is kept, is in [where a knowledge base lives on disk](../architecture/FILESYSTEM.md).
 
 ## Directory Structure
 
@@ -54,7 +56,7 @@ The two 2-character folders come from a hash of the resource's id, the DID or th
 
 Commit all of it to git alongside your resource files, so the full history travels with the repository. A knowledge base last run by images 26.12.1 or older has a folder `events/` in place of `resources/`, and newer images don't start on it: [what to do first](administration/MAINTENANCE.md#from-images-26121-or-older).
 
-Each line is one JSON event, and each annotation in it a W3C Web Annotation, so the log reads with any JSON tool and no Xynolog running: [Your knowledge base is files you own](https://github.com/xynolog/docs/blob/main/FILES-YOU-OWN.md#reading-it-with-no-xynos-logos-running) has recipes.
+Each line is one JSON event, and each annotation in it a W3C Web Annotation, so the log reads with any JSON tool and no Xynoros running: [Your knowledge base is files you own](https://github.com/xynolog/docs/blob/main/FILES-YOU-OWN.md#reading-it-with-no-xynos-logos-running) has recipes.
 
 ### The texts of PDFs
 
@@ -82,7 +84,7 @@ You can organise files to suit the domain. Here are two possible layouts.
   photos/
   ```
 
-Neither layout is prescribed by Xynolog. The path you choose at creation time is recorded
+Xynos Logos leaves the directory layout to you. The path you choose at creation time is recorded
 as the `storageUri` of the resource's [display](../architecture/FILESYSTEM.md#content), the file
 that is its content. Any further file the resource holds has a `storageUri` of its own.
 The event log is append-only, so the creating event's path never changes — but the location

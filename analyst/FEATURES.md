@@ -1,5 +1,7 @@
 # What an analyst does
 
+[Analyst guide](README.md) · [All guides](../README.md)
+
 Use the terminal to find or add a resource, read it, annotate it, link it and generate from it. An AI application can do much of the same work through `xynoros mcp`. See [Working in a knowledge base](README.md) for how to sign in.
 
 A **resource** is anything a knowledge base holds: a document, an image, a PDF, any file. Every resource and every annotation has an id, which the listings print and the other commands take.
@@ -158,5 +160,6 @@ An archived resource leaves the listings, and nothing is deleted. An AI applicat
 
 ## See also
 
+- [Prepare a collection for delivery](../operator/DELIVERY.md) before sharing the repository or exporting an archive.
 - [The launcher's manual](https://github.com/xynoros/cli/blob/main/README.md): every command
 - [Builder docs](https://github.com/xynolog/docs/blob/main/builder/README.md): doing the same work from code
