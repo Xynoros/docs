@@ -14,11 +14,9 @@ The launcher is a single static binary. Nothing else is installed on your machin
 
 ## Start a stack
 
-From a knowledge base you already have, such as a clone of one of the [demo knowledge bases](../KNOWLEDGE-BASES.md):
+To start an existing knowledge base, run these commands from its root directory.
 
 ```bash
-git clone https://github.com/xynoplex/gutenberg-kb.git
-cd gutenberg-kb
 xynoros start
 xynoros useradd --email you@example.com
 ```

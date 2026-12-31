@@ -10,7 +10,7 @@ The docs are organized by who is reading. A reader may be a person or an AI agen
 | An **operator** | Run a knowledge base: install, configure, deploy, secure, observe, back up | [operator/](operator/README.md) |
 | A **contributor** | Change the launcher or the services, or make a Worker do what you want | [contributor/](contributor/README.md) |
 
-New to all of it? The [Quick Start](QUICK-START.md) goes from nothing to a knowledge base on your machine, with a document in it. [Knowledge Bases](KNOWLEDGE-BASES.md) is the catalog of the ones you can try.
+New to all of it? The [Quick Start](QUICK-START.md) goes from nothing to a knowledge base on your machine, with a document in it. [Knowledge Bases](KNOWLEDGE-BASES.md) shows how to clone a community KB or create your own.
 
 ## Analyst
 
