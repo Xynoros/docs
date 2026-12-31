@@ -20,7 +20,7 @@ One stack serves one knowledge base. It is:
 
 **Start with the launcher.** `xynoros` is one binary that brings up a whole stack on your machine with one command. It is the path the [Quick Start](../QUICK-START.md) takes, and an analyst can run their own knowledge base this way. See [Running knowledge bases on your computer](LOCAL-XYNOLOG.md).
 
-**Put the stack on a hosted machine.** The same launcher places a stack in a GitHub Codespace and forwards it to your machine: `xynoros start --runtime codespace`. The stack runs next to the knowledge base's repository, and people reach it from wherever they are. That is the shape of a real deployment at its smallest. See [Knowledge Bases](../KNOWLEDGE-BASES.md).
+**Put the stack on a hosted machine.** The same launcher places a stack in a GitHub Codespace and forwards it to your machine: `xynoros start --runtime codespace`. The stack runs next to the knowledge base's repository, and people reach it from wherever they are. That is the shape of a real deployment at its smallest. See [Running in a GitHub Codespace](administration/DEPLOYMENT.md#on-a-hosted-machine).
 
 **Deploy it on your own platform.** A stack runs on any host that runs containers: it is a handful of images with a stated contract. Running them on Kubernetes, OpenShift, AWS, Azure, Google Cloud or machines on your own premises is yours to build, with whatever you already deploy with. See [Deploying Xynolog](administration/DEPLOYMENT.md).
 

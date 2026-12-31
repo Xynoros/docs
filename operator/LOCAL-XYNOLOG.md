@@ -2,7 +2,7 @@
 
 The [`xynoros` launcher](https://github.com/xynoros/cli/blob/main/README.md) runs a stack on your own machine, for the knowledge base in the directory you run it from. If this is your first time, follow the [Quick Start](../QUICK-START.md): it goes from install to a first annotation. This page covers what the Quick Start leaves out.
 
-To put the stack on a hosted machine instead, see [Knowledge Bases](../KNOWLEDGE-BASES.md). To deploy it on your own platform, see [Deploying Xynolog](administration/DEPLOYMENT.md).
+For a hosted machine, see [Running in a GitHub Codespace](administration/DEPLOYMENT.md#on-a-hosted-machine). To deploy it on your own platform, see [Deploying Xynolog](administration/DEPLOYMENT.md).
 
 ## What you need
 

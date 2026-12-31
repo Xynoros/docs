@@ -36,7 +36,7 @@ A local model needs no secret: [Ollama](https://ollama.com/) runs a small one on
 
 ## 3. Create a knowledge base
 
-If you cloned an existing [community knowledge base](KNOWLEDGE-BASES.md#community), open its directory and skip `xynoros init`. Continue with step 4.
+You can also clone a [public knowledge base from Xynoplex](https://github.com/Xynoplex/knowledge-bases). Open its directory, skip `xynoros init` and continue with [step 4](#4-start-it). Check the project’s README for the model configuration it needs.
 
 `xynoros init` creates a KB in place, writing its project file and the documents that describe its stack, each validated before it is written:
 
@@ -45,7 +45,7 @@ mkdir my-kb && cd my-kb
 xynoros init --yes --domain example.com:my-kb --inference anthropic
 ```
 
-**Change `--domain`** — it is the KB's permanent identity, stamped into the committed event log, and has no default. Use `--inference ollama` instead if you chose the local model above.
+**Replace `example.com:my-kb` with your own domain.** It becomes the knowledge base’s permanent identity in the event log. Use `--inference ollama` if you chose the local model above. For a project with a GitHub origin or a starter template, see [Creating one](operator/PROJECT-LAYOUT.md#creating-one).
 
 Every step below runs from inside the knowledge base — not from this repo.
 
